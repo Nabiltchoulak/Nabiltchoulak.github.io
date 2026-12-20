@@ -10,6 +10,16 @@ Minimal personal site in English, French and Arabic, served by GitHub Pages.
 node build.js
 ```
 
+## Photo and link previews
+
+`photo` at the top of `src/content.js` is the round portrait beside the name (`img/face.jpg`, a square JPEG). Its description is `photoAlt` in each language.
+
+When someone shares a page, sites such as LinkedIn, WhatsApp and Slack show a preview card: `img/card-en.jpg`, `img/card-fr.jpg` and `img/card-ar.jpg`, made from the photo, the name and the two `card` lines in each language. After changing any of those, remake the cards (this needs Playwright with Chromium, and the internet for the fonts):
+
+```
+node scripts/cards.js
+```
+
 ## Selected work: videos, images and links
 
 Each entry in `projects` in `src/content.js` can have:
@@ -30,4 +40,4 @@ The same kind of video can go under "What I do" through `video` at the top of `s
 
 ## Custom domain
 
-When the domain is ready, set `SITE` in `build.js`, add a `CNAME` file with the domain, rebuild and push.
+When the domain is ready, set `SITE` in `build.js`, add a `CNAME` file with the domain, rebuild, remake the preview cards and push.

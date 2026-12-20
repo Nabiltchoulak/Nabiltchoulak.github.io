@@ -32,7 +32,10 @@ ul,ol,dl{margin:0;padding:0;list-style:none}
 .langs a.on{font-weight:600}
 
 /* intro */
-.intro{padding-block:clamp(36px,8vw,88px) 8px}
+.intro{padding-block:clamp(36px,8vw,88px) 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,64px);align-items:start}
+.intro>div{grid-area:1/1}
+.face{grid-area:1/2;display:block;width:clamp(150px,20vw,196px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--soft);margin-top:4px}
+@media(max-width:680px){.intro{display:block}.face{width:96px;margin:0 0 22px}}
 .role{font-size:clamp(19px,2.6vw,23px);margin:14px 0 22px;line-height:1.45;max-width:34em}
 .intro p.b{color:var(--mute);max-width:62ch}
 .avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;margin-top:8px}

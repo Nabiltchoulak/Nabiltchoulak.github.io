@@ -8,6 +8,8 @@ const tools = {
 
 module.exports = {
 email: "tchoulaknabil@gmail.com",
+// photo: square portrait at the top of each page; the link-preview cards come from it (scripts/cards.js)
+photo: "img/face.jpg",
 links: [["LinkedIn","https://www.linkedin.com/in/nabil-tchoulak"],["GitHub","https://github.com/Nabiltchoulak"]],
 
 // Video shown under "What I do" (none for now): a YouTube or Vimeo link, or a LinkedIn embed link,
@@ -164,6 +166,8 @@ en:{
   name:"Nabil Tchoulak",
   title:"Nabil Tchoulak",
   desc:"Nabil Tchoulak: Staff Engineer at Oxa, leading the validation, release and deployment of autonomous vehicles, with a background in computer vision and machine learning. Based in Oxford, UK.",
+  photoAlt:"Portrait of Nabil Tchoulak",
+  card:["Staff Engineer at Oxa","Validation, release and deployment of autonomous vehicles"],
   role:"Staff Engineer at Oxa, leading Launchpad, the team that turns self-driving software into products ready for customer sites. Based in Oxford, UK.",
   bio:["I take robotics products from first proof of concept to real-world operation. My background is in computer vision, machine learning and systems engineering; my work today is integration, safety validation, releases and commissioning.",
        "In 2026 two products my teams validated were CE marked: an autonomous asset-monitoring vehicle for solar farms, which went on to run remote operations at a customer site, and the Oxa NexSys terminal tractor, which Oxa announced in December as the world's first machinery with Physical AI certified by TÜV SÜD for functional safety. My team then readied those tractors for live port operations in Dubai."],
@@ -266,6 +270,8 @@ fr:{
   name:"Nabil Tchoulak",
   title:"Nabil Tchoulak",
   desc:"Nabil Tchoulak : Staff Engineer chez Oxa, responsable de la validation, des versions logicielles et du déploiement de véhicules autonomes, avec une formation en vision par ordinateur et apprentissage automatique. Basé à Oxford, Royaume-Uni.",
+  photoAlt:"Portrait de Nabil Tchoulak",
+  card:["Staff Engineer chez Oxa","Validation, versions logicielles et déploiement de véhicules autonomes"],
   role:"Staff Engineer chez Oxa, à la tête de Launchpad, l'équipe qui transforme un logiciel de conduite autonome en produits prêts pour les sites clients. Basé à Oxford, Royaume-Uni.",
   bio:["J'accompagne des produits robotiques de la première preuve de concept jusqu'à l'exploitation réelle. Je viens de la vision par ordinateur, de l'apprentissage automatique et de l'ingénierie des systèmes ; aujourd'hui, mon travail couvre l'intégration, la validation de la sécurité, les versions logicielles et la mise en service.",
        "En 2026, deux produits validés par mes équipes ont obtenu le marquage CE : un véhicule autonome de surveillance d'actifs pour les fermes solaires, passé ensuite en exploitation à distance sur le site d'un client, et le tracteur de terminal Oxa NexSys, présenté par Oxa en décembre comme la première machine au monde dotée d'IA physique certifiée par TÜV SÜD pour la sécurité fonctionnelle. Mon équipe a ensuite préparé ces tracteurs à l'exploitation portuaire à Dubaï."],
@@ -368,6 +374,8 @@ ar:{
   name:"نبيل تشولاق",
   title:"نبيل تشولاق",
   desc:"نبيل تشولاق: Staff Engineer في شركة Oxa، يقود التحقق من المركبات ذاتية القيادة وإصداراتها البرمجية ونشرها، وخلفيته في الرؤية الحاسوبية وتعلّم الآلة. مقيم في أكسفورد، المملكة المتحدة.",
+  photoAlt:"صورة شخصية لنبيل تشولاق",
+  card:["Staff Engineer في شركة Oxa","التحقق من المركبات ذاتية القيادة وإصداراتها البرمجية ونشرها"],
   role:"Staff Engineer في شركة Oxa، أقود Launchpad، الفريق الذي يحوّل برمجيات القيادة الذاتية إلى منتجات جاهزة لمواقع العملاء. مقيم في أكسفورد، المملكة المتحدة.",
   bio:["أرافق منتجات الروبوتات من أول إثبات للمفهوم حتى التشغيل الفعلي. خلفيتي في الرؤية الحاسوبية وتعلّم الآلة وهندسة الأنظمة، ويتركّز عملي اليوم على التكامل والتحقق من السلامة والإصدارات البرمجية وتجهيز المركبات للتشغيل.",
        "في عام 2026، حصل منتجان أنجزت فرقي التحقق منهما على علامة CE: مركبة ذاتية القيادة لمراقبة الأصول في محطات الطاقة الشمسية، انتقلت بعدها إلى التشغيل عن بُعد في موقع أحد العملاء، وجرّار المحطات Oxa NexSys، الذي أعلنته Oxa في ديسمبر أول آلة في العالم تعمل بالذكاء الاصطناعي المادي وتعتمدها TÜV SÜD للسلامة الوظيفية. ثم جهّز فريقي هذه الجرّارات لعمليات الموانئ الفعلية في دبي."],

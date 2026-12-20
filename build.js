@@ -143,11 +143,14 @@ function body(l, live) {
 </header>
 <main>
   <section class="intro">
+    ${C.photo ? `<img class="face" src="${esc((live ? '/' : '') + C.photo.replace(/^\//, ''))}" alt="${esc(t.photoAlt)}" width="480" height="480" fetchpriority="high">` : ''}
+    <div>
     <h1>${esc(t.name)}</h1>
     <p class="role">${esc(t.role)}</p>
     ${t.bio.map(x => `<p class="b">${esc(x)}</p>`).join('\n    ')}
     ${t.avail ? `<div class="avail">${esc(t.avail)}</div>` : ''}
     ${contacts}
+    </div>
   </section>
   <section>
     <h2>${esc(t.pipe.h)}</h2>
@@ -197,10 +200,10 @@ ${langs.map(x => `<link rel="alternate" hreflang="${x.l}" href="${SITE}${x.url}"
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${SITE}${url}">
-<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta property="og:image" content="${SITE}/img/card-${l}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(C.projects[0][l].alt)}">
+<meta property="og:image:alt" content="${esc(t.photoAlt + (l === 'ar' ? '، ' : ', ') + t.card[0])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${{ en: 'en_GB', fr: 'fr_FR', ar: 'ar_AR' }[l]}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -229,7 +232,7 @@ function preview(draft) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.T.en.title)}</title>
-<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, a photo of an autonomous terminal tractor and a drawing of a solar-farm vehicle with dated milestones, a 2026 month-by-month chart, process diagrams, a team chart, a career chart, a timeline and skill tags; a CV or portfolio page.">
+<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles, switchable between English, French and Arabic. Black-on-white pages with a round portrait photo beside the name, a prototype-to-field stage diagram, small highlight charts, a photo of an autonomous terminal tractor and a drawing of a solar-farm vehicle with dated milestones, a 2026 month-by-month chart, process diagrams, a team chart, a career chart, a timeline and skill tags; a CV or portfolio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${fontsAll}&display=swap" rel="stylesheet">
