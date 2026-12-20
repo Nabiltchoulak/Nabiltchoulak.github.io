@@ -2,8 +2,8 @@
 // Each is drawn on a 360 x 180 canvas, ground line at y = 156.
 module.exports = {
 
-// Autonomous terminal tractor beside stacked shipping containers, sensing ahead.
-tractor: `
+// Autonomous vehicle beside stacked shipping containers, sensing ahead.
+vehicle: `
 <g fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".55">
   <rect x="12" y="110" width="124" height="46" rx="2"/>
   <rect x="22" y="64" width="104" height="46" rx="2"/>

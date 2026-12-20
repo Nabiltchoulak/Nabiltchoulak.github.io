@@ -12,14 +12,14 @@ each language's slots list to describe the actual media before publication.
 
 | Key | Suggested asset |
 | --- | --- |
-| tractor | Short clip of a driverless tractor trial |
+| vehicle | Short clip of a driverless autonomous vehicle trial |
 | solar | Vehicle inspecting solar panels, replacing the illustration |
 | perception | Object tracking or simulation clip |
 | field | Nabil working on vehicle integration |
 | competition | Eurobot team or competition photo |
 
-Use a repository path like `img/solar.jpg` or `vid/tractor.mp4`, or a YouTube,
-Vimeo or LinkedIn embed URL. For local clips, `scripts/add-video.sh input.mov tractor`
+Use a repository path like `img/solar.jpg` or `vid/vehicle.mp4`, or a YouTube,
+Vimeo or LinkedIn embed URL. For local clips, `scripts/add-video.sh input.mov vehicle`
 prepares the video and poster. Only use approved media and remove location metadata.
 
 ## Local review

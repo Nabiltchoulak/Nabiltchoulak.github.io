@@ -55,10 +55,18 @@ summary{padding-top:12px;font-weight:500}
 .system{background:var(--soft);padding:4%;grid-template-columns:1fr 1fr;margin-bottom:36px}
 .diagram{position:relative;direction:ltr}
 .diagram button{cursor:pointer;border:0;padding:0;position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:white;border-radius:50%;width:30px;line-height:30px;text-align:center;font:14px/30px monospace}
-.diagram button:first-child{left:80%;top:16%}
-.diagram button:nth-child(2){left:57%;top:54%}
-.diagram button:last-child{left:20%;top:24%}
-.system:has(details:nth-of-type(1)[open]) button:first-child,.system:has(details:nth-of-type(2)[open]) button:nth-child(2),.system:has(details:nth-of-type(3)[open]) button:last-child{background:var(--acc);box-shadow:0 0 0 7px #075cc520}
+.diagram button:nth-child(1){left:82%;top:17%}
+.diagram button:nth-child(2){left:55%;top:17%}
+.diagram button:nth-child(3){left:33%;top:23%}
+.diagram button:nth-child(4){left:81%;top:74%}
+.diagram button:nth-child(5){left:56%;top:56%}
+.diagram button:nth-child(6){left:14%;top:64%}
+.system:has(details:nth-of-type(1)[open]) button:nth-child(1),
+.system:has(details:nth-of-type(2)[open]) button:nth-child(2),
+.system:has(details:nth-of-type(3)[open]) button:nth-child(3),
+.system:has(details:nth-of-type(4)[open]) button:nth-child(4),
+.system:has(details:nth-of-type(5)[open]) button:nth-child(5),
+.system:has(details:nth-of-type(6)[open]) button:nth-child(6){background:var(--acc);box-shadow:0 0 0 7px #075cc520}
 .career li{position:relative;align-items:start;border-inline-start:1px solid var(--line);padding:0 0 28px 0;padding-inline-start:24px;grid-template-columns:27fr 67fr}
 .career li::before{position:absolute;inset-inline-start:-5px;top:12px}
 .career h3{font-size:22px;margin:0 0 6px}

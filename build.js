@@ -65,7 +65,7 @@ function body(l, live) {
     return `<img src="${esc(src)}" alt="${esc(alt)}" loading="${eager?'eager':'lazy'}">`;
   };
   function slot(i) {
-    const key = ['tractor','solar','perception','field','competition'][i];
+    const key = ['vehicle','solar','perception','field','competition'][i];
     const url = C.slots[key], label = t.slots[i];
     if (url) return url.startsWith('img/') ? image(url,label) : media(url,label,'',t,live);
     return `<div class="placeholder" data-slot="${key}"><small>${esc(t.pending)}</small>${esc(label)}</div>`;
@@ -78,7 +78,7 @@ function body(l, live) {
     const visual = i===0 ? image(p.image,p[l].alt) : i===1 && !C.slots.solar ? art('solar',p[l].alt) : '';
     return `<article>
       <div class="visual">${visual}${slot(i)}</div>
-      <div><small>${esc(tag)}</small><h3>${esc(title)}</h3><p>${esc(summary)}</p>
+      <div><small>${esc(tag)}</small><h3>${esc(title)}</h3>${summary.split('\n\n').map(part=>`<p>${esc(part)}</p>`).join('')}
       ${i===1?`<ol class="journey">${journey}</ol>`:''}
       <details><summary>${esc(t.more)}</summary>${notes.map(n=>`<p>${esc(n)}</p>`).join('')}</details>
       ${p?.link ? ext(p.link,t.read) : ''}</div></article>`;
@@ -95,7 +95,7 @@ function body(l, live) {
     <section>${heading(1,t.nav[1])}
       <div class="system"><div><h3>${esc(t.system)}</h3><p>${esc(t.explanation)}</p>
       ${t.layers.map(([name,desc],i)=>`<details id="${id('layer-'+i)}" name="${id('layers')}"${i?'':' open'}><summary>0${i+1} · ${esc(name)}</summary><p>${esc(desc)}</p></details>`).join('')}</div>
-      <div class="diagram">${art('tractor',t.system)}<div>${t.layers.map(([name],i)=>`<button type="button" aria-label="${esc(name)}" aria-controls="${id('layer-'+i)}" onclick="document.getElementById(this.getAttribute('aria-controls')).open=true">0${i+1}</button>`).join('')}</div></div></div>
+      <div class="diagram">${art('vehicle',t.system)}<div>${t.layers.map(([name],i)=>`<button type="button" aria-label="${esc(name)}" aria-controls="${id('layer-'+i)}" onclick="document.getElementById(this.getAttribute('aria-controls')).open=true">0${i+1}</button>`).join('')}</div></div></div>
       <article><div class="visual">${slot(3)}</div><div><h3>${esc(t.leadership)}</h3><p>${esc(t.lead)}</p>
       <small>${esc(t.tools)}</small><p dir="ltr">C++ · Python · ROS 2 · OpenCV · PyTorch · TensorRT · Docker · Kubernetes · AWS · GCP</p></div></article>
     </section>
