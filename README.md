@@ -35,3 +35,7 @@ External video links open in a new tab in preview mode.
 After changing the portrait, name, field or role, run `node scripts/cards.js`
 with the Node package sharp installed. Check the generated 1200 × 630 JPEGs
 in img/ for text fit and Arabic rendering before committing.
+
+## Planned updates
+
+See the [portfolio checklist](TODO.md) for upcoming media, case studies and career updates.
