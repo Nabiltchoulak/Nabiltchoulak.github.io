@@ -25,7 +25,7 @@ prepares the video and poster. Only use approved media and remove location metad
 ## Local review
 
 Run `python3 -m http.server 8000` from this folder and visit http://localhost:8000.
-Check the language switcher, narrow screens, project disclosures and diagram markers.
+Check the language switcher, narrow screens, project disclosures and all six engineering topics (click labels or use arrow keys).
 For a portable draft use `node build.js --preview ../preview.html --draft`.
 Images are embedded. Local videos still require the vid directory beside the preview.
 External video links open in a new tab in preview mode.

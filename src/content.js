@@ -14,7 +14,6 @@ const site = {
   ],
   "projects": [
     {
-      "art": "vehicle",
       "image": "img/nexsys-yt193.jpg",
       "link": "https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
       "en": {
@@ -247,19 +246,19 @@ const copy = {
     field: 'Autonomous systems & robotics',
     desc: 'I’m a Staff Engineer at Oxa in Oxford. I build autonomous vehicles, from computer vision prototypes to machines that work on solar farms and in ports.',
     intro: 'I lead Launchpad, the team that brings Oxa’s self-driving software and vehicle hardware together. My work spans system design, safety validation and deployment.',
-    place: 'Oxford, UK', language: 'Language', nav: ['Work', 'Engineering', 'Experience', 'Contact'],
-    metrics: [["2","My team launched Oxa’s first two products in 2026. Both were certified."],["40%","lower hardware cost per vehicle on the asset monitoring project"],["3","engineering teams I lead within Launchpad"],["2","autonomous vehicles up and running within three days of arriving in Dubai"]],
+    place: 'Oxford, UK', language: 'Language', nav: ['Engineering', 'Work', 'Experience', 'Contact'],
+    metrics: [["2","My team launched Oxa’s first two products in 2026. Both were certified."],["40%","We cut the hardware cost of each asset monitoring vehicle by 40%."],["3","I lead three engineering teams within Launchpad at Oxa."],["3 days","I led the team remotely as they got two autonomous vehicles back into service in Dubai after shipment from Oxford."]],
     stories: [
       {
-        title: "Autonomous vehicles for Dubai’s port", tag: "Ports · Oxa NexSys",
-        summary: "I lead the team that brings Oxa’s self-driving technology into industrial vehicles. For Dubai, I helped define what the first vehicles needed to do at the port and led my team’s contribution to Oxa NexSys certification.\n\nI’m now establishing port operations in Dubai and leading software delivery to the site.",
+        title: "Autonomous vehicles for ports", tag: "Ports · Oxa NexSys",
+        summary: "I lead the team that integrates Oxa’s self-driving technology into industrial vehicles for port operations. I helped define the capabilities of our port vehicles and led my team’s contribution to Oxa NexSys certification.\n\nDubai is one of our port projects. I helped scope the first deployment there and now lead software delivery as we establish operations on site.",
         points: [
           ["Functional safety","I led my team in designing and running tests witnessed by TÜV SÜD. This was the first machine it certified to use Physical AI for functional safety."],
-          ["Commissioning","My team takes new autonomous vehicles from bench testing to calibrated, driverless operation in just over three weeks."],
+          ["Commissioning","We start with individual sensors, computers and other components. In just over three weeks, my team integrates and calibrates them on a vehicle and verifies that it can operate without a driver."],
           ["Deployment","I led the work remotely when two vehicles arrived from Oxford. My team had both running again in Dubai within three days."],
           ["Software delivery","I designed a staged rollout so we can trial updates while keeping one vehicle on a proven release."]
         ],
-        notes: ["Before shipping the vehicles, I led UK trials of the port workflow. We used an airfield to rehearse driverless runs with a mapping workflow that didn’t rely on GPS.","We test each software release in the UK before trialling it on one vehicle in Dubai. The second stays on the last proven version so the site can keep operating during the trial."]
+        notes: ["The conflict in the Middle East made GPS reliability a risk for the Dubai deployment. Before shipping, we tested GPS-free mapping in several configurations at multiple sites around Oxford. I also led driverless trials at a UK airfield to estimate the work needed at the port.","GPS became unreliable just days after launch. Oxa was the first autonomy provider at that port to demonstrate GPS-free mapping, a capability the customer was particularly interested in.","We test each software release in the UK before trialling it on one vehicle in Dubai. The second stays on the last proven version so the site can keep operating during the trial."]
       },
       {
         title: "Solar farm inspection", tag: "Energy · Asset monitoring",
@@ -283,14 +282,14 @@ const copy = {
     journey: ['Prototype', 'System design', 'CE & UKCA', 'Remote operation'],
     more: 'Explore engineering decisions', pending: 'Media placeholder',
     slots: ['Video · Autonomous vehicle trial', 'Photo · Vehicle inspecting solar panels', 'Video · Object tracking or simulation', 'Photo · On-site vehicle integration', 'Photo · Eurobot competition'],
-    system: 'Inside an autonomous vehicle', explanation: 'I’ve worked across the autonomy stack, from writing a thermal camera driver to controlling robotic drawers for last-mile delivery. Select a number to explore examples from different projects.',
+    questions: ["How can a drone track several objects at once?","Where is the vehicle?","How precise does a position estimate need to be?","How does software move a physical mechanism?","Where did the sensor data go?","When is a vehicle ready for a customer site?"],
     layers: [
       ['Perception', 'I worked on a thermal camera driver and built a real-time C++ tracker that followed multiple objects on a drone’s limited onboard hardware.'],
       ['Localisation', 'I initiated Oxa’s move to GPS-only localisation and helped pioneer the approach that later became the default.'],
       ['Planning', 'I experimented with a lightweight planner that could work without a precise estimate of the vehicle’s position.'],
       ['Controls', 'For a last-mile delivery project, I integrated a new way to control the vehicle’s robotic drawers.'],
-      ['Integration', 'Can the software trust the sensors? I traced missing motion measurements to data corruption on a serial connection, upstream of the software driver.'],
-      ['Deployment', 'How do we know a new vehicle is ready? My team establishes the hardware and software configuration, calibrates the sensors and checks the vehicle against real customer workflows.']
+      ['Integration', 'I traced missing motion measurements to data corruption on a serial connection, upstream of the software driver.'],
+      ['Deployment', 'My team establishes the hardware and software configuration, calibrates the sensors and checks the vehicle against real customer workflows.']
     ],
     leadership: 'Leading Launchpad', lead: 'I worked with the engineering leads to reorganise Launchpad into three teams and give one lead responsibility for commissioning. Five people joined us in the last quarter of 2026. I lead hiring and quarterly planning, manage budgets and work with engineers across Oxa to decide which problems need attention first.',
     roles: ["I lead Launchpad across product integration, system validation and software delivery. I became Staff Engineer and product integration lead in March 2026, then took over Launchpad in August.","As technical lead for autonomous asset monitoring, I worked with Product to define system architecture and data requirements, and mentored engineers delivering customer projects.","I built prototypes for potential customers and developed the simulation tools we used to generate training data.","Developed real-time tracking for the follow-me feature on drones."],
@@ -300,19 +299,19 @@ const copy = {
     field: 'Systèmes autonomes et robotique',
     desc: 'Je suis Staff Engineer chez Oxa à Oxford. Je développe des véhicules autonomes, des premiers prototypes de vision par ordinateur aux machines destinées aux centrales solaires et aux ports.',
     intro: 'Je dirige Launchpad, l’équipe qui intègre le logiciel de conduite autonome d’Oxa aux véhicules. Je travaille sur la conception des systèmes, la validation de la sécurité et le déploiement.',
-    place: 'Oxford, Royaume-Uni', language: 'Langue', nav: ['Projets', 'Ingénierie', 'Parcours', 'Contact'],
-    metrics: [["2","En 2026, mon équipe a lancé les deux premiers produits d’Oxa, tous deux certifiés."],["40 %","de réduction du coût matériel par véhicule pour le projet de surveillance des installations"],["3","équipes d’ingénierie sous ma responsabilité au sein de Launchpad"],["2","véhicules autonomes remis en service en trois jours à Dubaï"]],
+    place: 'Oxford, Royaume-Uni', language: 'Langue', nav: ['Ingénierie', 'Projets', 'Parcours', 'Contact'],
+    metrics: [["2","En 2026, mon équipe a lancé les deux premiers produits d’Oxa, tous deux certifiés."],["40 %","Nous avons réduit de 40 % le coût matériel par véhicule pour la surveillance des installations."],["3","Je dirige trois équipes d’ingénierie au sein de Launchpad chez Oxa."],["3 jours","J’ai dirigé à distance la remise en service de deux véhicules autonomes après leur transport d’Oxford à Dubaï."]],
     stories: [
       {
-        title: "Véhicules autonomes pour le port de Dubaï", tag: "Ports · Oxa NexSys",
-        summary: "Je dirige l’équipe qui intègre la technologie de conduite autonome d’Oxa aux véhicules industriels. À Dubaï, j’ai contribué à définir les missions des premiers véhicules dans le port et dirigé la contribution de mon équipe à la certification d’Oxa NexSys.\n\nJe mets désormais en place les opérations portuaires à Dubaï et je pilote la livraison des versions logicielles sur site.",
+        title: "Véhicules autonomes pour les ports", tag: "Ports · Oxa NexSys",
+        summary: "Je dirige l’équipe qui intègre la technologie de conduite autonome d’Oxa aux véhicules industriels destinés aux ports. J’ai contribué à définir leurs capacités et piloté les travaux de mon équipe pour la certification d’Oxa NexSys.\n\nDubaï est l’un de nos projets portuaires. J’ai participé au cadrage du premier déploiement et je dirige la livraison des logiciels pendant la mise en place des opérations sur site.",
         points: [
           ["Sécurité fonctionnelle","J’ai dirigé la conception et l’exécution des essais de la première machine certifiée par TÜV SÜD pour l’utilisation de l’IA physique en sécurité fonctionnelle."],
-          ["Mise en service","Mon équipe passe des essais sur banc à un véhicule autonome calibré et prêt à rouler sans conducteur en un peu plus de trois semaines."],
+          ["Mise en service","Nous partons de composants individuels, notamment des capteurs et des calculateurs. En un peu plus de trois semaines, mon équipe les intègre au véhicule, les calibre et vérifie que celui-ci peut rouler sans conducteur."],
           ["Déploiement","À l’arrivée des deux véhicules expédiés d’Oxford, j’ai dirigé les travaux à distance. Mon équipe les a remis en service à Dubaï en trois jours."],
           ["Livraison logicielle","J’ai conçu un déploiement progressif pour tester chaque mise à jour tout en gardant un véhicule sur une version éprouvée."]
         ],
-        notes: ["J’ai dirigé les essais du scénario portuaire au Royaume-Uni. Sur un aérodrome, nous avons testé la conduite sans conducteur avec une méthode de cartographie indépendante du GPS.","Nous validons chaque version au Royaume-Uni avant de l’essayer sur un premier véhicule à Dubaï. Le second conserve la dernière version éprouvée pour maintenir l’activité du site."]
+        notes: ["Le conflit au Moyen-Orient risquait de perturber le GPS à Dubaï. Avant l’expédition, nous avons testé la cartographie sans GPS dans plusieurs configurations sur différents sites autour d’Oxford. J’ai également dirigé des essais sans conducteur sur un aérodrome britannique pour estimer le travail nécessaire au port.","Le GPS est devenu peu fiable quelques jours après le lancement. Oxa a été le premier fournisseur de solutions de conduite autonome dans ce port à y démontrer la cartographie sans GPS, une capacité qui intéressait particulièrement le client.","Nous validons chaque version au Royaume-Uni avant de l’essayer sur un premier véhicule à Dubaï. Le second conserve la dernière version éprouvée pour maintenir l’activité du site."]
       },
       {
         title: "Inspection de centrales solaires", tag: "Énergie · Inspection autonome",
@@ -336,14 +335,14 @@ const copy = {
     journey: ['Prototype', 'Conception', 'CE et UKCA', 'Pilotage à distance'],
     more: 'Explorer les choix techniques', pending: 'Média à ajouter',
     slots: ['Vidéo · Essais sans conducteur', 'Photo · Inspection des panneaux solaires', 'Vidéo · Suivi d’objets ou simulation', 'Photo · Intégration sur véhicule', 'Photo · Concours Eurobot'],
-    system: 'À bord d’un véhicule autonome', explanation: 'J’ai travaillé sur toute la chaîne de conduite autonome, du pilote de caméra thermique à la commande de tiroirs robotisés. Sélectionnez un numéro pour découvrir des exemples tirés de différents projets.',
+    questions: ["Comment un drone peut-il suivre plusieurs objets à la fois ?","Où se trouve le véhicule ?","Quelle précision faut-il pour planifier une trajectoire ?","Comment commander un mécanisme par logiciel ?","Où les données du capteur se sont-elles perdues ?","Quand un véhicule est-il prêt à être déployé ?"],
     layers: [
       ['Perception', 'J’ai travaillé sur un pilote de caméra thermique et développé en C++ un système de suivi de plusieurs objets en temps réel adapté aux ressources limitées d’un drone.'],
       ['Localisation', 'J’ai lancé chez Oxa le passage à la localisation par GPS seul. J’ai fait partie des premiers à mettre en œuvre cette approche, devenue ensuite la solution par défaut.'],
       ['Planification', 'J’ai expérimenté une méthode légère de planification de trajectoire capable de fonctionner sans connaître précisément la position du véhicule.'],
       ['Commande', 'Pour un projet de livraison du dernier kilomètre, j’ai intégré une nouvelle méthode de commande des tiroirs robotisés du véhicule.'],
-      ['Intégration', 'Peut-on se fier aux capteurs ? J’ai identifié la cause de mesures inertielles manquantes en remontant jusqu’à une corruption des données sur une liaison série, en amont du pilote logiciel.'],
-      ['Déploiement', 'Comment vérifier qu’un véhicule est prêt ? Mon équipe établit la configuration matérielle et logicielle, calibre les capteurs et teste les scénarios réels du client.']
+      ['Intégration', 'J’ai identifié la cause de mesures inertielles manquantes en remontant jusqu’à une corruption des données sur une liaison série, en amont du pilote logiciel.'],
+      ['Déploiement', 'Mon équipe établit la configuration matérielle et logicielle, calibre les capteurs et teste les scénarios réels du client.']
     ],
     leadership: 'Direction de Launchpad', lead: 'Avec les responsables techniques, j’ai réorganisé Launchpad en trois équipes et confié la mise en service à un responsable dédié. Cinq personnes nous ont rejoints fin 2026. Je pilote le recrutement, les budgets et la planification trimestrielle, et définis les priorités avec les ingénieurs d’Oxa.',
     roles: ["Je dirige Launchpad, de l’intégration produit à la livraison des logiciels sur les véhicules. Promu Staff Engineer en mars 2026 pour piloter l’intégration produit, j’ai pris la direction de Launchpad en août.","Responsable technique du produit d’inspection autonome, j’ai défini l’architecture et les besoins en données avec l’équipe produit et accompagné les ingénieurs sur les projets clients.","J’ai développé des prototypes pour des clients potentiels et des outils de simulation pour générer des données d’entraînement.","Suivi en temps réel pour la fonction de suivi automatique des drones."],
@@ -353,19 +352,19 @@ const copy = {
     field: 'الأنظمة الذاتية والروبوتات',
     desc: 'أعمل مهندسًا بدرجة Staff Engineer في شركة Oxa بأكسفورد. أطوّر مركبات ذاتية القيادة، بدءًا من نماذج الرؤية الحاسوبية الأولى ووصولًا إلى مركبات تعمل في محطات الطاقة الشمسية والموانئ.',
     intro: 'أقود فريق Launchpad الذي يدمج برمجيات القيادة الذاتية من Oxa مع عتاد المركبات. يشمل عملي تصميم الأنظمة والتحقق من السلامة ونشر المركبات في مواقع العملاء.',
-    place: 'أكسفورد، المملكة المتحدة', language: 'اللغة', nav: ['المشاريع', 'الهندسة', 'الخبرة', 'التواصل'],
-    metrics: [["2","أطلق فريقي أول منتجَين لشركة Oxa عام 2026، وحصل كلاهما على الاعتماد."],["40٪","انخفاض تكلفة العتاد لكل مركبة في مشروع مراقبة الأصول"],["3","فرق هندسية أقودها ضمن Launchpad"],["2","مركبتان ذاتيتا القيادة أعدنا تشغيلهما خلال ثلاثة أيام من وصولهما إلى دبي"]],
+    place: 'أكسفورد، المملكة المتحدة', language: 'اللغة', nav: ['الهندسة', 'المشاريع', 'الخبرة', 'التواصل'],
+    metrics: [["2","أطلق فريقي أول منتجَين لشركة Oxa عام 2026، وحصل كلاهما على الاعتماد."],["40٪","خفّضنا تكلفة العتاد لكل مركبة بنسبة 40٪ في مشروع مراقبة الأصول."],["3","أقود ثلاث فرق هندسية ضمن Launchpad في شركة Oxa."],["3 أيام","قدت عن بُعد الفريق الذي أعاد تشغيل مركبتين ذاتيتي القيادة بعد شحنهما من أكسفورد إلى دبي."]],
     stories: [
       {
-        title: "مركبات ذاتية القيادة لميناء دبي", tag: "الموانئ · Oxa NexSys",
-        summary: "أقود الفريق الذي يدمج تقنية القيادة الذاتية من Oxa في المركبات الصناعية. ساهمت في تحديد المهام المطلوبة من أولى المركبات في ميناء دبي وقدت مساهمة فريقي في اعتماد Oxa NexSys.\n\nأعمل الآن على تأسيس العمليات في الميناء وأقود تسليم الإصدارات البرمجية إلى الموقع.",
+        title: "مركبات ذاتية القيادة للموانئ", tag: "الموانئ · Oxa NexSys",
+        summary: "أقود الفريق الذي يدمج تقنية القيادة الذاتية من Oxa في المركبات الصناعية المخصّصة للموانئ. ساهمت في تحديد قدرات هذه المركبات وقدت أعمال فريقي لاعتماد Oxa NexSys.\n\nدبي أحد مشاريعنا في الموانئ. شاركت في تحديد نطاق النشر الأول هناك وأقود الآن تسليم البرمجيات بالتزامن مع تأسيس العمليات في الموقع.",
         points: [
           ["السلامة الوظيفية","قدت فريقي في تصميم اختبارات أول آلة تعتمدها TÜV SÜD لاستخدام الذكاء الاصطناعي المادي في السلامة الوظيفية وتنفيذ تلك الاختبارات."],
-          ["تجهيز المركبات","يستغرق فريقي ما يزيد قليلًا على ثلاثة أسابيع للانتقال من اختبارات المنصة إلى مركبة مُعايرة وجاهزة للعمل دون سائق."],
+          ["تجهيز المركبات","نبدأ بمكوّنات منفصلة تشمل المستشعرات والحواسيب. يدمجها فريقي في المركبة ويعايرها ويتحقق من قدرتها على العمل دون سائق خلال ما يزيد قليلًا على ثلاثة أسابيع."],
           ["النشر الميداني","قدت العمل عن بُعد عند وصول مركبتين من أكسفورد إلى دبي. أعاد فريقي تشغيلهما خلال ثلاثة أيام."],
           ["تسليم البرمجيات","صممت آلية تدريجية تتيح تجربة التحديثات مع الإبقاء على مركبة تعمل بإصدار أثبت موثوقيته."]
         ],
-        notes: ["قدت تجارب لسيناريوهات الميناء في بريطانيا. أجرينا تجارب قيادة دون سائق في مطار باستخدام طريقة لرسم الخرائط لا تعتمد على GPS.","نختبر كل إصدار في بريطانيا ثم نجرّبه على مركبة واحدة في دبي. تواصل المركبة الأخرى العمل بآخر إصدار موثوق لضمان استمرار العمل في الموقع."]
+        notes: ["بسبب النزاع في الشرق الأوسط، توقّعنا احتمال اضطراب إشارات GPS في دبي. قبل الشحن، اختبرنا رسم الخرائط دون GPS بإعدادات مختلفة في عدة مواقع في أكسفورد ومحيطها. وقدت أيضًا تجارب دون سائق في مطار بريطاني لتقدير العمل المطلوب في الميناء.","بعد أيام قليلة من الإطلاق، أصبحت إشارات GPS غير موثوقة. كانت Oxa أول مزوّد لحلول القيادة الذاتية في ذلك الميناء يعرض فيه إمكانية رسم الخرائط دون GPS، وهو ما أثار اهتمام العميل بشكل خاص.","نختبر كل إصدار في بريطانيا ثم نجرّبه على مركبة واحدة في دبي. تواصل المركبة الأخرى العمل بآخر إصدار موثوق لضمان استمرار العمل في الموقع."]
       },
       {
         title: "فحص محطات الطاقة الشمسية", tag: "الطاقة · مراقبة الأصول",
@@ -389,14 +388,14 @@ const copy = {
     journey: ['النموذج الأولي', 'التصميم', 'CE وUKCA', 'التشغيل عن بُعد'],
     more: 'استكشف القرارات الهندسية', pending: 'مكان مخصّص للوسائط',
     slots: ['فيديو · تجربة مركبة ذاتية القيادة', 'صورة · فحص الألواح الشمسية', 'فيديو · تتبّع الأجسام أو المحاكاة', 'صورة · دمج الأنظمة على المركبة', 'صورة · مسابقة Eurobot'],
-    system: 'داخل مركبة ذاتية القيادة', explanation: 'عملت على مختلف مكوّنات القيادة الذاتية، من برنامج تشغيل كاميرا حرارية إلى التحكم في أدراج آلية للتوصيل. اختر رقمًا للاطلاع على أمثلة من مشاريع مختلفة.',
+    questions: ["كيف تتتبّع الطائرة المسيّرة عدة أجسام في وقت واحد؟","أين تقع المركبة؟","ما دقة تحديد الموقع اللازمة لتخطيط المسار؟","كيف تتحكم البرمجيات في حركة آلية؟","أين فُقدت بيانات المستشعر؟","متى تكون المركبة جاهزة للعمل لدى العميل؟"],
     layers: [
       ['الإدراك', 'عملت على برنامج تشغيل كاميرا حرارية وطوّرت نظامًا يتتبّع عدة أجسام في الوقت الفعلي ضمن قدرات الحوسبة المحدودة لطائرة مسيّرة.'],
       ['تحديد الموقع', 'بادرت في Oxa بالتحوّل إلى تحديد الموقع بالاعتماد على GPS وحده، وكنت من أوائل من طبّقوا هذا النهج الذي أصبح لاحقًا الخيار الافتراضي.'],
       ['التخطيط', 'جرّبت طريقة خفيفة لتخطيط المسار لا تتطلب معرفة دقيقة بموقع المركبة.'],
       ['التحكم', 'دمجت طريقة جديدة للتحكم في الأدراج الآلية للمركبة ضمن مشروع للتوصيل في المرحلة الأخيرة إلى العميل.'],
-      ['التكامل', 'هل يمكن الاعتماد على قراءات المستشعرات؟ تتبّعت سبب فقدان بعض قياسات الحركة حتى اكتشفت تلفًا في البيانات على وصلة تسلسلية قبل وصولها إلى برنامج التشغيل.'],
-      ['النشر', 'كيف نعرف أن المركبة جاهزة؟ يحدّد فريقي إعدادات العتاد والبرمجيات ويعاير المستشعرات ويختبر سيناريوهات العمل الفعلية لدى العميل.']
+      ['التكامل', 'تتبّعت سبب فقدان بعض قياسات الحركة حتى اكتشفت تلفًا في البيانات على وصلة تسلسلية قبل وصولها إلى برنامج التشغيل.'],
+      ['النشر', 'يحدّد فريقي إعدادات العتاد والبرمجيات ويعاير المستشعرات ويختبر سيناريوهات العمل الفعلية لدى العميل.']
     ],
     leadership: 'قيادة فريق Launchpad', lead: 'أعدت مع قادة الفرق تنظيم Launchpad في ثلاث فرق وأسندنا تجهيز المركبات إلى مسؤول متخصص. انضم إلينا خمسة أشخاص في الربع الأخير من عام 2026. أقود التوظيف والتخطيط الفصلي وأدير الميزانيات وأحدّد الأولويات مع مهندسي Oxa.',
     roles: ["أقود فرق Launchpad من تكامل المنتج إلى تسليم البرمجيات للمركبات. ترقّيت إلى درجة Staff Engineer في مارس 2026 لقيادة تكامل المنتج وتولّيت قيادة Launchpad في أغسطس.","قدت الجانب التقني لمشروع مراقبة الأصول وشاركت فريق المنتج في تحديد بنية النظام ومتطلبات البيانات ووجّهت المهندسين في مشاريع العملاء.","طوّرت نماذج أولية لعملاء محتملين وأدوات محاكاة لتوليد بيانات التدريب.","طوّرت نظام تتبّع فوري لميزة المتابعة التلقائية في الطائرات المسيّرة."],

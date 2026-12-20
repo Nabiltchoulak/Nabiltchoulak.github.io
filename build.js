@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const C = require('./src/content.js');
+const illustrate = require('./src/engineering.js');
 const ART = require('./src/art.js');
 
 // Change this once the custom domain is live, e.g. "https://nabiltchoulak.com"
@@ -57,7 +58,7 @@ function body(l, live) {
   const t = C.T[l];
   const href = x => live ? x.url : '#' + x.l;
   const id = key => l + '-' + key;
-  const anchors = ['work', 'engineering', 'experience', 'contact'];
+  const anchors = ['engineering', 'work', 'experience', 'contact'];
   const nav = langs.map(x => `<a href="${href(x)}" lang="${x.l}" hreflang="${x.l}" data-l="${x.l}"${x.l === l ? ' aria-current="page"' : ''}>${x.label}</a>`).join('');
   const contacts = `<div class="links"><a dir="ltr" href="mailto:${esc(C.email)}">${esc(C.email)}</a>${C.links.map(([n,u])=>ext(u,n)).join('')}</div>`;
   const image = (file, alt, eager=false) => {
@@ -92,14 +93,18 @@ function body(l, live) {
     <strong>${esc(t.field)}</strong><p>${esc(t.desc)}</p><p>${esc(t.intro)}</p>${contacts}</div>
     ${image(C.photo,t.photoAlt,true)}</section>
     <ul class="metrics">${t.metrics.map(([n,s])=>`<li><strong><bdi>${esc(n)}</bdi></strong>${esc(s)}</li>`).join('')}</ul>
-    <section>${heading(0,t.hProj)}${projects}</section>
-    <section>${heading(1,t.nav[1])}
-      <div class="system"><div><h3>${esc(t.system)}</h3><p>${esc(t.explanation)}</p>
-      ${t.layers.map(([name,desc],i)=>`<details id="${id('layer-'+i)}" name="${id('layers')}"${i?'':' open'}><summary>0${i+1} · ${esc(name)}</summary><p>${esc(desc)}</p></details>`).join('')}</div>
-      <div class="diagram">${art('vehicle',t.system)}<div>${t.layers.map(([name],i)=>`<button type="button" aria-label="${esc(name)}" aria-controls="${id('layer-'+i)}" onclick="document.getElementById(this.getAttribute('aria-controls')).open=true">0${i+1}</button>`).join('')}</div></div></div>
+    <section>${heading(0,t.nav[0])}
+      <fieldset class="explorer"><legend>${esc(t.nav[0])}</legend>
+        ${t.layers.map(([name],i)=>`<input type="radio" id="${id('layer-'+i)}" name="${id('layers')}" aria-controls="${id('example-'+i)}"${i?'':' checked'}><label for="${id('layer-'+i)}">${esc(name)}</label>`).join('')}
+        ${t.layers.map(([name,desc],i)=>`<div class="example" id="${id('example-'+i)}">
+          <div class="drawing" dir="ltr">${illustrate(i)}</div>
+          <div><h3>${esc(t.questions[i])}</h3><p>${esc(desc)}</p></div>
+        </div>`).join('')}
+      </fieldset>
       <article><div class="visual">${slot(3)}</div><div><h3>${esc(t.leadership)}</h3><p>${esc(t.lead)}</p>
       <small>${esc(t.tools)}</small><p dir="ltr">C++ · Python · ROS 2 · OpenCV · PyTorch · TensorRT · Docker · Kubernetes · AWS · GCP</p></div></article>
     </section>
+    <section>${heading(1,t.hProj)}${projects}</section>
     <section>${heading(2,t.hExp)}
     <ol class="career">${t.jobs.map((job,i)=>`<li><small>${esc(job.d)}</small><div><h3>${esc(job.t)}</h3><b>${esc(job.c)}</b><p>${esc(t.roles[i])}</p></div></li>`).join('')}</ol>
     <article><div class="visual">${slot(4)}</div><div><h3>${esc(t.hEdu)}</h3>
