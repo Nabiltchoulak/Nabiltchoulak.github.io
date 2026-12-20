@@ -38,6 +38,14 @@ const VIS = {
   // cost per vehicle: what remains, and the 40% saved
   cost: '<span class="cost"><s></s><i></i></span>',
   people: person.repeat(5),
+  // a week with three days filled
+  days: `<span class="cells">${'<s class="on"></s>'.repeat(3)}${'<s></s>'.repeat(4)}</span>`,
+  // one second, stopped before the end
+  stop: '<span class="stop"><s></s></span>',
+  // one dot per stand-up
+  dots: `<span class="dots">${'<s class="on"></s>'.repeat(46)}</span>`,
+  // 12 of 14 resolved
+  reports: `<span class="dots">${'<s class="on"></s>'.repeat(12)}${'<s></s>'.repeat(2)}</span>`,
 };
 
 // live: the pages served on the website. Otherwise the preview, which cannot play
@@ -45,14 +53,14 @@ const VIS = {
 function project(p, l, t, live) {
   const a = p[l];
   let pic = '';
-  if (p.image) pic = `<img src="${esc((live ? '/' : '') + p.image.replace(/^\//, ''))}" alt="${esc(a.alt || a.t)}" loading="lazy">`;
-  else if (ART[p.art]) pic = `<svg viewBox="0 0 360 180" role="img" aria-label="${esc(a.alt || a.t)}">${ART[p.art]}</svg>`;
+  if (p.image) pic = `<figure class="art ph"><img src="${esc((live ? '/' : '') + p.image.replace(/^\//, ''))}" alt="${esc(a.alt || a.t)}" width="750" height="1000" loading="lazy">${a.cap ? `<figcaption>${esc(a.cap)}</figcaption>` : ''}</figure>`;
+  else if (ART[p.art]) pic = `<div class="art"><svg viewBox="0 0 360 180" role="img" aria-label="${esc(a.alt || a.t)}">${ART[p.art]}</svg></div>`;
   const e = live ? embed(p.video) : null;
   const more = [];
   if (p.video && !e) more.push(ext(p.video, t.watch));
   if (p.link) more.push(ext(p.link, t.read));
   return `<article class="proj">
-    ${pic ? `<div class="art">${pic}</div>` : ''}
+    ${pic}
     <div>
       <h3>${esc(a.t)}</h3>
       ${a.x ? `<p>${esc(a.x)}</p>` : ''}
@@ -120,6 +128,11 @@ ${langs.map(x => `<link rel="alternate" hreflang="${x.l}" href="${SITE}${x.url}"
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${SITE}${url}">
+<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(C.projects[0][l].alt)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${{ en: 'en_GB', fr: 'fr_FR', ar: 'ar_AR' }[l]}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
