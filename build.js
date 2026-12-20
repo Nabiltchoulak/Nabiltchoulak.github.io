@@ -80,7 +80,7 @@ function body(l, live) {
     <h1>${esc(t.name)}</h1>
     <p class="role">${esc(t.role)}</p>
     ${t.bio.map(x => `<p class="b">${esc(x)}</p>`).join('\n    ')}
-    <div class="avail">${esc(t.avail)}</div>
+    ${t.avail ? `<div class="avail">${esc(t.avail)}</div>` : ''}
     ${contacts}
   </section>
   <section>
@@ -146,7 +146,7 @@ function preview(draft) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.T.en.title)}</title>
-<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles who is available for freelance work, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, line drawings of a terminal tractor and a solar-farm vehicle with dated milestones, a career timeline and skill tags; a CV or portfolio page.">
+<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, line drawings of a terminal tractor and a solar-farm vehicle with dated milestones, a career timeline and skill tags; a CV or portfolio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${fontsAll}&display=swap" rel="stylesheet">
