@@ -80,24 +80,43 @@ article:has(.outcomes){align-items:start}
 @media(min-width:801px){article:has(.outcomes) .visual{margin-top:6px}}
 
 /* Native radio controls support touch and arrow keys, including offline previews. */
-.explorer{position:relative;display:grid;grid-template-columns:repeat(6,1fr);min-width:0;margin:0 0 36px;padding:0;border:0}
+.coverage{max-width:78ch;margin:0 0 24px}
+.explorer{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;min-width:0;margin:0 0 36px;padding:0;border:0}
 .explorer legend,.explorer input{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden}
-.explorer label{cursor:pointer;text-align:center;border-bottom:2px solid var(--line);padding:14px 4px;color:var(--mute);font-size:15px;font-weight:500}
-.explorer label:hover{background:var(--soft)}
-.explorer input:checked+label{color:var(--acc);border-color:currentColor;background:#e7f0fc}
-.explorer input:focus-visible+label{outline:2px solid var(--acc);outline-offset:-3px}
-.example{display:none;grid-column:1/-1;grid-template-columns:46fr 48fr;align-items:center;gap:6%;padding:32px 0 0}
+.band{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.band::after{content:"";flex:1;height:1px;background:var(--line)}
+.explorer .band:nth-of-type(2){margin-top:10px}
+.explorer label{display:block;grid-column:span 3;position:relative;cursor:pointer;padding:15px 16px;background:#edf2f6;border:1px solid #d2dfe8;border-radius:6px;line-height:1.4}
+.explorer label:nth-of-type(n+5){grid-column:span 4}
+.explorer label b{display:block;font-size:17px;line-height:1.25}
+.explorer label span{display:block;margin-top:5px;font-size:14px;color:var(--mute)}
+.explorer label:not(:nth-of-type(4)):not(:last-of-type)::after{content:"→";position:absolute;inset-inline-start:100%;top:50%;transform:translateY(-50%);width:26px;text-align:center;color:#55768a;font-size:19px}
+.explorer label:first-of-type:not(:last-of-type)::after{content:"+"}
+[dir=rtl] .explorer label:not(:nth-of-type(4)):not(:last-of-type)::after{transform:translateY(-50%) scaleX(-1)}
+.explorer label:hover{border-color:var(--acc)}
+.explorer input:checked+label{color:white;background:#0756ae;border-color:#0756ae}
+.explorer input:checked+label span{color:#f1f7ff}
+.explorer input:focus-visible+label{outline:2px solid var(--acc);outline-offset:3px}
+.example{display:none;grid-column:1/-1;grid-template-columns:41fr 54fr;align-items:center;gap:5%;padding-top:16px}
+.example h3{font-size:clamp(23px,2.4vw,30px)}
+.example p{margin-bottom:0}
 .drawing{color:#64f0d1;background-color:#10283d;background-image:linear-gradient(#97c9fa11 1px,transparent 1px),linear-gradient(90deg,#97c9fa11 1px,transparent 1px);background-size:24px 24px;border-radius:6px;overflow:hidden}
 .explorer input:nth-of-type(1):checked~.example:nth-of-type(1),
 .explorer input:nth-of-type(2):checked~.example:nth-of-type(2),
 .explorer input:nth-of-type(3):checked~.example:nth-of-type(3),
 .explorer input:nth-of-type(4):checked~.example:nth-of-type(4),
 .explorer input:nth-of-type(5):checked~.example:nth-of-type(5),
-.explorer input:nth-of-type(6):checked~.example:nth-of-type(6){display:grid}
+.explorer input:nth-of-type(6):checked~.example:nth-of-type(6),
+.explorer input:nth-of-type(7):checked~.example:nth-of-type(7){display:grid}
 @media(max-width:800px){
- .explorer{grid-template-columns:repeat(3,1fr)}
- .example{grid-template-columns:1fr;gap:16px;padding-top:20px}
- .explorer label{font-size:14px;padding:12px 1px}
- .drawing{width:min(100%,460px);margin:auto}
+ .explorer{gap:9px}
+ .explorer label{grid-column:span 6;padding:12px}
+ .explorer label:nth-of-type(n+5){grid-column:span 12}
+ .explorer label:nth-of-type(n+5) b{display:inline}
+ .explorer label:nth-of-type(n+5) span{display:inline;margin-inline-start:8px}
+ .explorer label::after{display:none}
+ .explorer label b{font-size:15px}
+ .explorer label span{font-size:13px}
+ .example{grid-template-columns:1fr;gap:14px;padding-top:12px}
+ .drawing{width:min(100%,420px);margin:auto}
 }
-@media(max-width:390px){.explorer{grid-template-columns:repeat(2,1fr)}}

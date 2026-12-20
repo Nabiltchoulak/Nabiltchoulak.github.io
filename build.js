@@ -94,11 +94,14 @@ function body(l, live) {
     ${image(C.photo,t.photoAlt,true)}</section>
     <ul class="metrics">${t.metrics.map(([n,s])=>`<li><strong><bdi>${esc(n)}</bdi></strong>${esc(s)}</li>`).join('')}</ul>
     <section>${heading(0,t.nav[0])}
+      <p class="coverage">${esc(t.coverage)}</p>
       <fieldset class="explorer"><legend>${esc(t.nav[0])}</legend>
-        ${t.layers.map(([name],i)=>`<input type="radio" id="${id('layer-'+i)}" name="${id('layers')}" aria-controls="${id('example-'+i)}"${i?'':' checked'}><label for="${id('layer-'+i)}">${esc(name)}</label>`).join('')}
-        ${t.layers.map(([name,desc],i)=>`<div class="example" id="${id('example-'+i)}">
+        ${t.layers.map(([name,example],i)=>`${i===0||i===4?`<small class="band">${esc(t.groups[i===0?0:1])}</small>
+          `:''}<input type="radio" id="${id('layer-'+i)}" name="${id('layers')}" aria-controls="${id('example-'+i)}"${i?'':' checked'}>
+          <label for="${id('layer-'+i)}"><b>${esc(name)}</b><span>${esc(example)}</span></label>`).join('\n          ')}
+        ${t.layers.map(([name,,title,desc],i)=>`<div class="example" id="${id('example-'+i)}">
           <div class="drawing" dir="ltr">${illustrate(i)}</div>
-          <div><h3>${esc(t.questions[i])}</h3><p>${esc(desc)}</p></div>
+          <div><small>${esc(name)}</small><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
         </div>`).join('')}
       </fieldset>
       <article><div class="visual">${slot(3)}</div><div><h3>${esc(t.leadership)}</h3><p>${esc(t.lead)}</p>

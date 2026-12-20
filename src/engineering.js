@@ -23,15 +23,37 @@ const illustrations = [
   `<g fill="#29475f" stroke="#65879e">${boxes.map(([x,y])=>`<rect x="${x}" y="${y}" width="92" height="46" rx="3"/>`).join('')}</g>
   <path d="M47 182C136 182 100 40 202 40S270 39 369 39M47 182C142 182 82 121 204 121S270 210 377 174" stroke="#8faabc" stroke-dasharray="5 6"/>
   <path d="M47 182C147 182 92 96 198 96S234 39 369 39" stroke-width="4"/>${car(49,181,85)}${dot(369,39,6)}<circle cx="369" cy="39" r="14"/>`,
-  // Robotic locker with a single extended compartment.
-  `<g transform="translate(102 44)" fill="#22445d" stroke="#bdd9eb"><path d="M0 0l56-24h150L150 0ZM150 0l56-24v142l-56 24Z"/>
-  ${repeat(3,i=>`<rect y="${48*i}" width="150" height="46" rx="3"/><path d="M60 ${48*i+15}h30" stroke-width="4"/>`)}
-  <g stroke="currentColor" fill="#135764"><path d="M0 48l-56 25H94l56-25ZM94 73l56-25v46l-56 25Z"/><rect x="-56" y="73" width="150" height="46"/><path d="M4 88h30" stroke-width="4"/></g>
-  <path d="M245 47l-72 32 17 3M173 79l9-16" stroke="currentColor" stroke-width="3"/></g>`,
-  // A gap in a sampled signal.
-  `<path d="M28 65H392M28 162H392" stroke="#587288" stroke-dasharray="4 6"/>
-  <rect x="188" y="113" width="65" height="95" fill="#fdb269" fill-opacity=".11" stroke="#fdb269" stroke-dasharray="4 4"/>
-  ${[65,162].map((cy,k)=>repeat(24,i=>{const x=36+i*15,y=cy-26*Math.sin(i*.65);return k&&i>10&&i<15?'':`<path d="M${x} ${cy}V${y}" opacity=".6"/>${dot(x,y,3.5)}`})).join('')}`,
+  // Conceptual rear three-quarter view of a cabinless cargo platform.
+  `<path d="M22 198H398" stroke="#587991"/>
+  <g fill="#10283d" stroke="#bed8e6" stroke-width="2">
+    ${[104,268,333].map(x=>`<circle cx="${x}" cy="174" r="24"/><circle cx="${x}" cy="174" r="11" fill="#34546b"/>`).join('')}
+    <path d="M54 68L154 36H354L254 68Z" fill="#41647e"/>
+    <path d="M254 68L354 36V139L254 171Z" fill="#254760"/>
+    <rect x="54" y="68" width="200" height="104" rx="6" fill="#1b384e"/>
+    <path d="M44 162H265L368 129V149L265 183H44Z" fill="#385c73"/>
+    <path d="M265 183V162M273 140L341 118M273 132L341 110" stroke="#88afc4"/>
+    <path d="M74 77H234V158H74Z" fill="#10283d"/>
+    <path d="M74 77L28 31H188L234 77Z" fill="#305b70" stroke="currentColor"/>
+    <path d="M74 119L45 48M234 119L205 48" stroke="currentColor"/>
+    <rect x="85" y="85" width="138" height="29" rx="2" fill="#315370"/>
+    <path d="M139 98H169"/>
+    <g fill="#115960" stroke="currentColor"><path d="M85 120H223L179 139H41ZM179 139L223 120V146L179 165Z"/><rect x="41" y="139" width="138" height="26" rx="2"/><path d="M97 151H124" stroke-width="3"/></g>
+    <path d="M368 90V45H349M355 49L347 45L355 40" stroke="currentColor" fill="none"/>
+  </g>`,
+  // Yard behaviour and transfer between loading bays.
+  `<g stroke="#81a2b8" fill="#26465d">
+  ${repeat(4,i=>`<rect x="${30+96*i}" y="22" width="69" height="54" rx="3"/><path d="M${38+96*i} 35h53m-53 10h53m-53 10h53"/>`)}
+  <path d="M25 113H395M25 202H395" stroke-dasharray="7 7"/></g>
+  <path d="M46 161H207Q255 161 255 119V82" stroke-width="4"/><path d="M244 95l11-13 11 13" stroke-width="3"/>
+  ${car(78,161,90)}${car(351,109,0)}
+  <rect x="218" y="17" width="79" height="65" rx="6" stroke-width="2"/>`,
+  // Simulated trajectories and a physical stopping boundary.
+  `<path d="M30 44H390M30 180H390" stroke="#7395af"/>
+  <path d="M75 112H282" stroke-dasharray="6 6" stroke="#a8c9df"/>
+  ${repeat(5,i=>`<path d="M75 112Q180 ${40+i*36} ${242+i*8} ${65+i*22}" opacity=".55"/>`)}
+  ${car(74,112,90)}
+  <path d="M290 45V179" stroke="#ffb960" stroke-width="3" stroke-dasharray="6 6"/>
+  <g stroke="#b9d6e5" fill="#29485d"><rect x="330" y="78" width="37" height="68" rx="3"/><path d="M330 78l37 68M330 146l37-68"/></g>`,
   // Site map and checks along the route.
   `<g stroke="#557891" fill="#213f57">${repeat(4,i=>`<rect x="${40+i*90}" y="16" width="73" height="36"/><rect x="${40+i*90}" y="172" width="73" height="36"/>`)}</g>
   <path d="M55 130H171Q196 130 207 111T244 89H366" stroke-width="3" stroke-dasharray="6 5"/>${car(58,130,90)}
