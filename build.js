@@ -19,6 +19,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const ascii = s => /^[\x00-\x7F]*$/.test(s);
 
+// French typography: a narrow no-break space before : ; ! ? % » and after «
+const frTypo = s => s.replace(/ ([:;!?%»])/g, '\u202f$1').replace(/« /g, '«\u202f');
+const deep = (o, f) => typeof o === 'string' ? f(o) : Array.isArray(o) ? o.map(x => deep(x, f))
+  : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v, f)])) : o;
+C.T.fr = deep(C.T.fr, frTypo);
+for (const p of C.projects) if (p.fr) p.fr = deep(p.fr, frTypo);
+if (C.video) C.video.fr = deep(C.video.fr, frTypo);
+for (const g of [C.year, C.career]) for (const ln of g) { ln.fr = frTypo(ln.fr); for (const r of ln.rows) r.fr = frTypo(r.fr); }
+
 // A video link becomes an embedded player: YouTube, Vimeo, or a LinkedIn "Embed this post" link.
 function embed(u) {
   let m;
@@ -48,6 +57,46 @@ const VIS = {
   reports: `<span class="dots">${'<s class="on"></s>'.repeat(12)}${'<s></s>'.repeat(2)}</span>`,
 };
 
+// Timeline chart: lanes of rows, each a bar at [from, to] or a single moment at [when],
+// on a scale from `from` to `to` with one tick label per column.
+function gantt(lanes, l, { from, to, ticks, when, label, cls = '' }) {
+  const span = to - from, f = x => ((x - from) / span).toFixed(4);
+  const row = r => {
+    const [a, b] = r.at;
+    const mark = b === undefined
+      ? `<i class="pt" style="--a:${f(a)}"></i>`
+      : `<i class="bar" style="--a:${f(a)};--w:${((b - a) / span).toFixed(4)}"></i>`;
+    return `<li><span class="gl">${esc(r[l])}<span class="vh"> (${esc(when(a, b))})</span></span><span class="gt" aria-hidden="true">${mark}</span></li>`;
+  };
+  return `<div class="gantt ${cls}" role="group" aria-label="${esc(label)}" style="--n:${ticks.length}">
+    <div class="gx" aria-hidden="true"><span></span><span class="gt">${ticks.map(x => `<span>${esc(x)}</span>`).join('')}</span></div>
+    ${lanes.map(ln => `<div class="glane"><h3>${esc(ln[l])}</h3><ul>${ln.rows.map(row).join('')}</ul></div>`).join('\n    ')}
+  </div>`;
+}
+const span = (a, b, name) => { const s = Math.floor(a), e = b === undefined ? s : Math.ceil(b) - 1; return s === e ? name(s) : `${name(s)}–${name(e)}`; };
+
+// Steps joined by arrows
+const flow = f => `<div class="flow"><h3>${esc(f.h)}</h3><ol>${f.steps.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`;
+
+// The team's structure
+const org = o => `<div class="org"><h3>${esc(o.h)}</h3>
+      <div class="otop"><b>${esc(o.top[0])}</b><span>${esc(o.top[1])}</span></div>
+      <ul class="oteams">${o.teams.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul class="oroles">${o.roles.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="note">${esc(o.note)}</p></div>`;
+
+// How often things happen: one group of dots per week
+const rhythm = r => `<div class="rhythm"><h3>${esc(r.h)}</h3><ul>${r.rows.map(([a, b, w]) => `<li><span class="rl"><b>${esc(a)}</b><small>${esc(b)}</small></span><span class="rd" aria-hidden="true">${w.map(n => `<span>${'<i></i>'.repeat(n)}</span>`).join('')}</span></li>`).join('')}</ul><p class="note">${esc(r.note)}</p></div>`;
+
+// A video: a poster that becomes the player when clicked on the website, and a plain link in the preview.
+function media(url, title, caption, t, live) {
+  if (!url) return '';
+  const e = embed(url);
+  const src = e ? e.src + (e.li ? '' : '?autoplay=1') : '';
+  const data = live && e ? ` data-src="${esc(src)}"${e.li ? ' data-li="1"' : ''}` : '';
+  return `<figure class="video"><a class="vf" href="${esc(url)}" target="_blank" rel="noopener"${data} aria-label="${esc(t.watch)}: ${esc(title)}"><span class="play" aria-hidden="true"></span><span class="vt"${ascii(title) ? ' dir="ltr"' : ''}>${esc(title)}</span></a>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+}
+
 // live: the pages served on the website. Otherwise the preview, which cannot play
 // embedded players, so videos show as links there.
 function project(p, l, t, live) {
@@ -55,9 +104,7 @@ function project(p, l, t, live) {
   let pic = '';
   if (p.image) pic = `<figure class="art ph"><img src="${esc((live ? '/' : '') + p.image.replace(/^\//, ''))}" alt="${esc(a.alt || a.t)}" width="750" height="1000" loading="lazy">${a.cap ? `<figcaption>${esc(a.cap)}</figcaption>` : ''}</figure>`;
   else if (ART[p.art]) pic = `<div class="art"><svg viewBox="0 0 360 180" role="img" aria-label="${esc(a.alt || a.t)}">${ART[p.art]}</svg></div>`;
-  const e = live ? embed(p.video) : null;
   const more = [];
-  if (p.video && !e) more.push(ext(p.video, t.watch));
   if (p.link) more.push(ext(p.link, t.read));
   return `<article class="proj">
     ${pic}
@@ -65,7 +112,7 @@ function project(p, l, t, live) {
       <h3>${esc(a.t)}</h3>
       ${a.x ? `<p>${esc(a.x)}</p>` : ''}
       ${a.steps ? `<ol class="steps">${a.steps.map(([w, s]) => `<li><span class="w">${esc(w)}</span>${esc(s)}</li>`).join('')}</ol>` : ''}
-      ${e ? `<div class="media ${e.li ? 'li' : 'v'}"><iframe src="${e.src}" title="${esc(a.t)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+      ${media(p.video, a.t, '', t, live)}
       ${more.length ? `<p class="more">${more.join('')}</p>` : ''}
     </div>
   </article>`;
@@ -95,13 +142,24 @@ function body(l, live) {
     <h2>${esc(t.pipe.h)}</h2>
     <ol class="pipe">${stage(ps[0])}<li class="grp"><em>${esc(t.pipe.group)}</em><ol>${ps.slice(1, 5).map(stage).join('')}</ol></li>${stage(ps[5])}</ol>
     <p class="note">${esc(t.pipe.note)}</p>
+    ${C.video ? media(C.video.url, C.video[l].t, C.video[l].c, t, live) : ''}
   </section>
   <section>
     <h2>${esc(t.hFigs)}</h2>
     <div class="figs">${t.figs.map(([a, b, v]) => `<div><strong>${esc(a)}</strong><span class="vis" aria-hidden="true">${VIS[v] || ''}</span><span class="cap">${esc(b)}</span></div>`).join('')}</div>
   </section>
+  <section>
+    <h2>${esc(t.hYear)}</h2>
+    ${gantt(C.year, l, { from: 0, to: 12, ticks: t.months, label: t.hYear, cls: 'months', when: (a, b) => span(a, b, i => t.months[i]) })}
+  </section>
   <section><blockquote>${esc(t.quote)}<cite>${esc(t.quoteBy)}</cite></blockquote></section>
-${projects.length ? `  <section><h2>${esc(t.hProj)}</h2>${projects.map(p => project(p, l, t, live)).join('')}</section>\n` : ''}  <section class="xp"><h2>${esc(t.hExp)}</h2>${t.jobs.map((j, i) => `<div class="row${i === 0 ? ' now' : ''}"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.t)}</h3><div class="c">${esc(j.c)}</div><p>${esc(j.s)}</p><ul>${j.b.map(([h, x]) => `<li><b>${esc(h)}.</b> ${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</section>
+${projects.length ? `  <section><h2>${esc(t.hProj)}</h2>${projects.map(p => project(p, l, t, live)).join('')}</section>\n` : ''}  <section>
+    <h2>${esc(t.hHow)}</h2>
+    <div class="how">${flow(t.how.rel)}${flow(t.how.blk)}<div class="duo">${org(t.how.team)}${rhythm(t.how.rhythm)}</div></div>
+  </section>
+  <section class="xp"><h2>${esc(t.hExp)}</h2>
+    ${gantt(C.career, l, { from: 2018, to: 2027, ticks: Array.from({ length: 9 }, (_, i) => String(2018 + i)), label: t.careerLabel, when: (a, b) => span(a, b, String) })}
+    <div class="rows">${t.jobs.map((j, i) => `<div class="row${i === 0 ? ' now' : ''}"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.t)}</h3><div class="c">${esc(j.c)}</div><p>${esc(j.s)}</p><ul>${j.b.map(([h, x]) => `<li><b>${esc(h)}.</b> ${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</div></section>
   <section><h2>${esc(t.hSk)}</h2><dl class="sk">${t.sk.map(([h, v]) => `<div><dt>${esc(h)}</dt><dd class="chips">${v.split(/\s*[,،]\s*/).map(c => c.charAt(0).toUpperCase() + c.slice(1)).map(c => `<span${ascii(c) ? ' dir="ltr"' : ''}>${esc(c)}</span>`).join('')}</dd></div>`).join('')}</dl></section>
   <section><h2>${esc(t.hEdu)}</h2><div class="edu">${t.edu.map(([y, a, b]) => `<div><span class="y">${esc(y)}</span><h3>${esc(a)}</h3>${b ? `<span class="c">${esc(b)}</span>` : ''}</div>`).join('')}</div></section>
   <section><h2>${esc(t.hCon)}</h2><p>${esc(t.con)}</p>${contacts}</section>
@@ -144,7 +202,8 @@ ${l === 'en' ? `<script>try{var s=localStorage.getItem('lang'),n=(navigator.lang
 <div class="site">
 ${body(l, true)}
 </div>
-<script>document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.l)}catch(e){}})})</script>
+<script>document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.l)}catch(e){}})});
+document.querySelectorAll('.vf[data-src]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.src=a.dataset.src;f.title=a.getAttribute('aria-label');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;if(a.dataset.li)a.parentNode.classList.add('li');a.replaceWith(f)})})</script>
 </body>
 </html>
 `;
@@ -159,7 +218,7 @@ function preview(draft) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.T.en.title)}</title>
-<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, line drawings of a terminal tractor and a solar-farm vehicle with dated milestones, a career timeline and skill tags; a CV or portfolio page.">
+<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, a photo of an autonomous terminal tractor and a drawing of a solar-farm vehicle with dated milestones, a 2026 month-by-month chart, process diagrams, a team chart, a career chart, a timeline and skill tags; a CV or portfolio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${fontsAll}&display=swap" rel="stylesheet">
