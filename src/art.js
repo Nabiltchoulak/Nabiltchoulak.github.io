@@ -2,29 +2,6 @@
 // Each is drawn on a 360 x 180 canvas, ground line at y = 156.
 module.exports = {
 
-// Autonomous terminal tractor beside stacked shipping containers, sensing ahead.
-tractor: `
-<g fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".55">
-  <rect x="12" y="110" width="124" height="46" rx="2"/>
-  <rect x="22" y="64" width="104" height="46" rx="2"/>
-  <path d="M26 116v34M38 116v34M50 116v34M62 116v34M74 116v34M86 116v34M98 116v34M110 116v34M122 116v34"/>
-  <path d="M36 70v34M48 70v34M60 70v34M72 70v34M84 70v34M96 70v34M108 70v34"/>
-</g>
-<path d="M0 156H360" stroke="var(--line)" stroke-width="2"/>
-<path d="M298 56L360 28V132Z" fill="var(--acc)" opacity=".13"/>
-<g stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="var(--bg)">
-  <rect x="150" y="118" width="176" height="12" rx="3"/>
-  <path d="M166 118L172 106H226L232 118"/>
-  <path d="M178 106Q199 98 220 106" fill="none"/>
-  <rect x="224" y="128" width="44" height="14" rx="2"/>
-  <path d="M262 118V70Q262 60 272 60H306L324 92V118Z"/>
-  <path d="M270 70H302L314 92H270Z" fill="var(--soft)"/>
-  <circle cx="198" cy="138" r="18"/><circle cx="198" cy="138" r="6"/>
-  <circle cx="298" cy="138" r="18"/><circle cx="298" cy="138" r="6"/>
-</g>
-<rect x="280" y="52" width="18" height="8" rx="3" fill="var(--acc)"/>
-<rect x="322" y="100" width="6" height="12" rx="2" fill="var(--acc)"/>`,
-
 // Self-driving utility vehicle inspecting solar panels, with a remote-operation link.
 solar: `
 <circle cx="318" cy="34" r="13" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".6"/>
