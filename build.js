@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const C = require('./src/content.js');
+const ART = require('./src/art.js');
 
 // Change this once the custom domain is live, e.g. "https://nabiltchoulak.com"
 const SITE = 'https://nabiltchoulak.github.io';
@@ -16,6 +17,7 @@ const langs = [
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const ascii = s => /^[\x00-\x7F]*$/.test(s);
 
 // A video link becomes an embedded player: YouTube, Vimeo, or a LinkedIn "Embed this post" link.
 function embed(u) {
@@ -27,21 +29,38 @@ function embed(u) {
   return null;
 }
 
+// Small charts under each highlight figure.
+const person = '<svg viewBox="0 0 12 14" aria-hidden="true"><circle cx="6" cy="3.6" r="3"/><path d="M.5 14a5.5 5.5 0 0 1 11 0Z"/></svg>';
+const VIS = {
+  ce: '<span class="badge">CE</span><span class="badge">CE</span>',
+  // four weeks, filled to just over three
+  weeks: `<span class="wk">${[1, 1, 1, 0.15].map(f => `<s style="--f:${f * 100}%"></s>`).join('')}</span>`,
+  // cost per vehicle: what remains, and the 40% saved
+  cost: '<span class="cost"><s></s><i></i></span>',
+  people: person.repeat(5),
+};
+
 // live: the pages served on the website. Otherwise the preview, which cannot play
 // embedded players, so videos show as links there.
-function media(p, l, t, live) {
-  const a = p[l], out = [];
-  if (p.image) {
-    const src = (live ? '/' : '') + p.image.replace(/^\//, '');
-    out.push(`<figure class="media"><img src="${esc(src)}" alt="${esc(a.alt || a.t)}" loading="lazy"></figure>`);
-  }
+function project(p, l, t, live) {
+  const a = p[l];
+  let pic = '';
+  if (p.image) pic = `<img src="${esc((live ? '/' : '') + p.image.replace(/^\//, ''))}" alt="${esc(a.alt || a.t)}" loading="lazy">`;
+  else if (ART[p.art]) pic = `<svg viewBox="0 0 360 180" role="img" aria-label="${esc(a.alt || a.t)}">${ART[p.art]}</svg>`;
   const e = live ? embed(p.video) : null;
-  if (e) out.push(`<div class="media ${e.li ? 'li' : 'v'}"><iframe src="${e.src}" title="${esc(a.t)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`);
   const more = [];
   if (p.video && !e) more.push(ext(p.video, t.watch));
   if (p.link) more.push(ext(p.link, t.read));
-  if (more.length) out.push(`<p class="more">${more.join('')}</p>`);
-  return out.join('');
+  return `<article class="proj">
+    ${pic ? `<div class="art">${pic}</div>` : ''}
+    <div>
+      <h3>${esc(a.t)}</h3>
+      ${a.x ? `<p>${esc(a.x)}</p>` : ''}
+      ${a.steps ? `<ol class="steps">${a.steps.map(([w, s]) => `<li><span class="w">${esc(w)}</span>${esc(s)}</li>`).join('')}</ol>` : ''}
+      ${e ? `<div class="media ${e.li ? 'li' : 'v'}"><iframe src="${e.src}" title="${esc(a.t)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+      ${more.length ? `<p class="more">${more.join('')}</p>` : ''}
+    </div>
+  </article>`;
 }
 
 function body(l, live) {
@@ -49,8 +68,9 @@ function body(l, live) {
   const href = x => (live ? x.url : '#' + x.l);
   const nav = langs.map(x => `<a href="${href(x)}" lang="${x.l}" hreflang="${x.l}" data-l="${x.l}"${x.l === l ? ' class="on" aria-current="page"' : ''}>${x.label}</a>`).join('');
   const contacts = `<div class="contact-row"><a href="mailto:${esc(C.email)}"><span class="ltr">${esc(C.email)}</span></a>${C.links.map(([n, u]) => ext(u, n)).join('')}</div>`;
+  const stage = ([n, d]) => `<li class="st"><i aria-hidden="true"></i><b>${esc(n)}</b><span>${esc(d)}</span></li>`;
+  const ps = t.pipe.steps;
   const projects = C.projects.filter(p => p[l] && p[l].t);
-  const ascii = s => /^[\x00-\x7F]*$/.test(s);
   return `<header class="top">
   <a class="me" href="${href(langs.find(x => x.l === l))}">${esc(t.name)}</a>
   <nav class="langs" aria-label="Language">${nav}</nav>
@@ -63,15 +83,22 @@ function body(l, live) {
     <div class="avail">${esc(t.avail)}</div>
     ${contacts}
   </section>
+  <section>
+    <h2>${esc(t.pipe.h)}</h2>
+    <ol class="pipe">${stage(ps[0])}<li class="grp"><em>${esc(t.pipe.group)}</em><ol>${ps.slice(1, 5).map(stage).join('')}</ol></li>${stage(ps[5])}</ol>
+    <p class="note">${esc(t.pipe.note)}</p>
+  </section>
+  <section>
+    <h2>${esc(t.hFigs)}</h2>
+    <div class="figs">${t.figs.map(([a, b, v]) => `<div><strong>${esc(a)}</strong><span class="vis" aria-hidden="true">${VIS[v] || ''}</span><span class="cap">${esc(b)}</span></div>`).join('')}</div>
+  </section>
   <section><blockquote>${esc(t.quote)}<cite>${esc(t.quoteBy)}</cite></blockquote></section>
-  <section><h2>${esc(t.hWork)}</h2><ul class="offer">${t.offer.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
-  <section><h2>${esc(t.hFigs)}</h2><div class="figs">${t.figs.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>
-${projects.length ? `  <section><h2>${esc(t.hProj)}</h2>${projects.map(p => `<article class="proj"><h3>${esc(p[l].t)}</h3>${p[l].x ? `<p>${esc(p[l].x)}</p>` : ''}${media(p, l, t, live)}</article>`).join('')}</section>\n` : ''}  <section><h2>${esc(t.hExp)}</h2>${t.jobs.map(j => `<div class="row"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.t)}</h3><div class="c">${esc(j.c)}</div><p>${esc(j.s)}</p><ul>${j.b.map(([h, x]) => `<li><b>${esc(h)}.</b> ${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</section>
-  <section><h2>${esc(t.hSk)}</h2><dl class="sk">${t.sk.map(([h, v]) => `<div><dt>${esc(h)}</dt><dd${ascii(v) ? ' class="ltr"' : ''}>${esc(v)}</dd></div>`).join('')}</dl></section>
-  <section><h2>${esc(t.hEdu)}</h2>${t.edu.map(([y, a, b]) => `<div class="row"><div class="d">${esc(y)}</div><div><h3>${esc(a)}</h3>${b ? `<div class="c">${esc(b)}</div>` : ''}</div></div>`).join('')}</section>
+${projects.length ? `  <section><h2>${esc(t.hProj)}</h2>${projects.map(p => project(p, l, t, live)).join('')}</section>\n` : ''}  <section class="xp"><h2>${esc(t.hExp)}</h2>${t.jobs.map((j, i) => `<div class="row${i === 0 ? ' now' : ''}"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.t)}</h3><div class="c">${esc(j.c)}</div><p>${esc(j.s)}</p><ul>${j.b.map(([h, x]) => `<li><b>${esc(h)}.</b> ${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</section>
+  <section><h2>${esc(t.hSk)}</h2><dl class="sk">${t.sk.map(([h, v]) => `<div><dt>${esc(h)}</dt><dd class="chips">${v.split(/\s*[,،]\s*/).map(c => c.charAt(0).toUpperCase() + c.slice(1)).map(c => `<span${ascii(c) ? ' dir="ltr"' : ''}>${esc(c)}</span>`).join('')}</dd></div>`).join('')}</dl></section>
+  <section><h2>${esc(t.hEdu)}</h2><div class="edu">${t.edu.map(([y, a, b]) => `<div><span class="y">${esc(y)}</span><h3>${esc(a)}</h3>${b ? `<span class="c">${esc(b)}</span>` : ''}</div>`).join('')}</div></section>
   <section><h2>${esc(t.hCon)}</h2><p>${esc(t.con)}</p>${contacts}</section>
 </main>
-<footer>${esc(t.foot)}</footer>`;
+<footer><div>${esc(t.foot)}</div></footer>`;
 }
 
 const fontsAll = 'family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600';
@@ -119,7 +146,7 @@ function preview(draft) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.T.en.title)}</title>
-<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles who is available for freelance work, switchable between English, French and Arabic. A single black-on-white column with selected work, highlights, experience, skills, education and contact; a CV or portfolio page.">
+<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles who is available for freelance work, switchable between English, French and Arabic. Black-on-white pages with a prototype-to-field stage diagram, small highlight charts, line drawings of a terminal tractor and a solar-farm vehicle with dated milestones, a career timeline and skill tags; a CV or portfolio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${fontsAll}&display=swap" rel="stylesheet">
