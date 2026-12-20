@@ -87,3 +87,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;margin-top:50px;color:var
  .links{gap:10px 18px}
 }
 @media(max-width:420px){nav,.links{font-size:13px}.metrics{gap:14px}.metrics li+li{padding-inline-start:12px}.metrics strong bdi{font-size:22px}.links a:first-child{width:100%}}
+
+/* Keep project outcomes readable independently of the expandable engineering notes. */
+.outcomes{margin-block:22px}
+.outcomes li{border-inline-start:2px solid var(--line);padding-inline-start:16px;color:var(--mute);font-size:15px;line-height:1.55}
+.outcomes li+li{margin-top:16px}
+.outcomes b{display:block;color:var(--ink);margin-bottom:5px;line-height:1.4}
+article:has(.outcomes){align-items:start}
+@media(min-width:801px){article:has(.outcomes) .visual{margin-top:6px}}

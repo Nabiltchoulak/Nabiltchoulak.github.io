@@ -73,12 +73,13 @@ function body(l, live) {
   const heading = (i,h) => `<h2 id="${id(anchors[i])}"><small>0${i+1}</small>${esc(h)}</h2>`;
   const art = (key,alt) => `<svg viewBox="0 0 360 180" role="img" aria-label="${esc(alt)}">${ART[key]}</svg>`;
   const journey = t.journey.map((step,i)=>`<li><bdi>${['2021–23','2023–25',t.monthsShort[0]+' 2026',t.monthsShort[1]+' 2026'][i]}</bdi>${esc(step)}</li>`).join('');
-  const projects = t.stories.map(([title,tag,summary,...notes],i)=>{
+  const projects = t.stories.map(({title,tag,summary,points,notes},i)=>{
     const p = C.projects[i];
     const visual = i===0 ? image(p.image,p[l].alt) : i===1 && !C.slots.solar ? art('solar',p[l].alt) : '';
     return `<article>
       <div class="visual">${visual}${slot(i)}</div>
       <div><small>${esc(tag)}</small><h3>${esc(title)}</h3>${summary.split('\n\n').map(part=>`<p>${esc(part)}</p>`).join('')}
+      <ul class="outcomes">${points.map(([label,body])=>`<li><b>${esc(label)}</b> ${esc(body)}</li>`).join('')}</ul>
       ${i===1?`<ol class="journey">${journey}</ol>`:''}
       <details><summary>${esc(t.more)}</summary>${notes.map(n=>`<p>${esc(n)}</p>`).join('')}</details>
       ${p?.link ? ext(p.link,t.read) : ''}</div></article>`;
