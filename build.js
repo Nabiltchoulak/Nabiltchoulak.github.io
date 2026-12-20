@@ -1,5 +1,6 @@
 // Builds the static pages from src/content.js.
-// Run: node build.js   (writes index.html, fr/index.html, ar/index.html, sitemap.xml)
+//   node build.js                          writes index.html, fr/index.html, ar/index.html, sitemap.xml, robots.txt
+//   node build.js --preview FILE [--draft]  also writes a single-file preview with all three languages
 const fs = require('fs');
 const path = require('path');
 const C = require('./src/content.js');
@@ -14,33 +15,76 @@ const langs = [
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 
-function youtubeId(u) {
-  const m = String(u).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
-  return m && m[1];
+// A video link becomes an embedded player: YouTube, Vimeo, or a LinkedIn "Embed this post" link.
+function embed(u) {
+  let m;
+  if (!u) return null;
+  if ((m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/))) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}` };
+  if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { src: `https://player.vimeo.com/video/${m[1]}` };
+  if ((m = u.match(/linkedin\.com\/embed\/feed\/update\/(urn:li:(?:share|ugcPost|activity):\d+)/))) return { src: `https://www.linkedin.com/embed/feed/update/${m[1]}`, li: true };
+  return null;
 }
-function vimeoId(u) {
-  const m = String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  return m && m[1];
+
+// live: the pages served on the website. Otherwise the preview, which cannot play
+// embedded players, so videos show as links there.
+function media(p, l, t, live) {
+  const a = p[l], out = [];
+  if (p.image) {
+    const src = (live ? '/' : '') + p.image.replace(/^\//, '');
+    out.push(`<figure class="media"><img src="${esc(src)}" alt="${esc(a.alt || a.t)}" loading="lazy"></figure>`);
+  }
+  const e = live ? embed(p.video) : null;
+  if (e) out.push(`<div class="media ${e.li ? 'li' : 'v'}"><iframe src="${e.src}" title="${esc(a.t)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`);
+  const more = [];
+  if (p.video && !e) more.push(ext(p.video, t.watch));
+  if (p.link) more.push(ext(p.link, t.read));
+  if (more.length) out.push(`<p class="more">${more.join('')}</p>`);
+  return out.join('');
 }
-function video(u, t, label) {
-  const y = youtubeId(u), v = vimeoId(u);
-  const src = y ? `https://www.youtube-nocookie.com/embed/${y}` : v ? `https://player.vimeo.com/video/${v}` : null;
-  if (!src) return u ? `<p><a href="${esc(u)}" target="_blank" rel="noopener">${label}</a></p>` : '';
-  return `<div class="vid"><iframe src="${src}" title="${esc(t)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+
+function body(l, live) {
+  const t = C.T[l];
+  const href = x => (live ? x.url : '#' + x.l);
+  const nav = langs.map(x => `<a href="${href(x)}" lang="${x.l}" hreflang="${x.l}" data-l="${x.l}"${x.l === l ? ' class="on" aria-current="page"' : ''}>${x.label}</a>`).join('');
+  const contacts = `<div class="contact-row"><a href="mailto:${esc(C.email)}"><span class="ltr">${esc(C.email)}</span></a>${C.links.map(([n, u]) => ext(u, n)).join('')}</div>`;
+  const projects = C.projects.filter(p => p[l] && p[l].t);
+  const ascii = s => /^[\x00-\x7F]*$/.test(s);
+  return `<header class="top">
+  <a class="me" href="${href(langs.find(x => x.l === l))}">${esc(t.name)}</a>
+  <nav class="langs" aria-label="Language">${nav}</nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>${esc(t.name)}</h1>
+    <p class="role">${esc(t.role)}</p>
+    ${t.bio.map(x => `<p class="b">${esc(x)}</p>`).join('\n    ')}
+    <div class="avail">${esc(t.avail)}</div>
+    ${contacts}
+  </section>
+  <section><blockquote>${esc(t.quote)}<cite>${esc(t.quoteBy)}</cite></blockquote></section>
+  <section><h2>${esc(t.hWork)}</h2><ul class="offer">${t.offer.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
+  <section><h2>${esc(t.hFigs)}</h2><div class="figs">${t.figs.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></section>
+${projects.length ? `  <section><h2>${esc(t.hProj)}</h2>${projects.map(p => `<article class="proj"><h3>${esc(p[l].t)}</h3>${p[l].x ? `<p>${esc(p[l].x)}</p>` : ''}${media(p, l, t, live)}</article>`).join('')}</section>\n` : ''}  <section><h2>${esc(t.hExp)}</h2>${t.jobs.map(j => `<div class="row"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.t)}</h3><div class="c">${esc(j.c)}</div><p>${esc(j.s)}</p><ul>${j.b.map(([h, x]) => `<li><b>${esc(h)}.</b> ${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</section>
+  <section><h2>${esc(t.hSk)}</h2><dl class="sk">${t.sk.map(([h, v]) => `<div><dt>${esc(h)}</dt><dd${ascii(v) ? ' class="ltr"' : ''}>${esc(v)}</dd></div>`).join('')}</dl></section>
+  <section><h2>${esc(t.hEdu)}</h2>${t.edu.map(([y, a, b]) => `<div class="row"><div class="d">${esc(y)}</div><div><h3>${esc(a)}</h3>${b ? `<div class="c">${esc(b)}</div>` : ''}</div></div>`).join('')}</section>
+  <section><h2>${esc(t.hCon)}</h2><p>${esc(t.con)}</p>${contacts}</section>
+</main>
+<footer>${esc(t.foot)}</footer>`;
 }
+
+const fontsAll = 'family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600';
 
 function page({ l, dir, url }) {
   const t = C.T[l];
-  const contacts = `<div class="contact-row"><a href="mailto:${C.email}"><span class="ltr">${C.email}</span></a>${C.links.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`;
-  const projects = C.projects.filter(p => p[l] && p[l].t);
-  const fonts = l === 'ar' ? 'family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600' : 'family=Inter:wght@400;500;600';
+  const fonts = l === 'ar' ? fontsAll : 'family=Inter:wght@400;500;600';
   return `<!DOCTYPE html>
 <html lang="${l}" dir="${dir}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t.title}</title>
+<title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${SITE}${url}">
 ${langs.map(x => `<link rel="alternate" hreflang="${x.l}" href="${SITE}${x.url}">`).join('\n')}
@@ -55,33 +99,47 @@ ${langs.map(x => `<link rel="alternate" hreflang="${x.l}" href="${SITE}${x.url}"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-${l === 'en' ? `<script>try{var s=localStorage.getItem('lang'),n=(navigator.language||'').slice(0,2);if(s==='fr'||s==='ar')location.replace('/'+s+'/');else if(!s&&(n==='fr'||n==='ar'))location.replace('/'+n+'/')}catch(e){}</script>` : ''}
+${l === 'en' ? `<script>try{var s=localStorage.getItem('lang'),n=(navigator.language||'').slice(0,2);if(s==='fr'||s==='ar')location.replace('/'+s+'/');else if(!s&&(n==='fr'||n==='ar'))location.replace('/'+n+'/')}catch(e){}</script>\n` : ''}</head>
+<body>
+<div class="site">
+${body(l, true)}
+</div>
+<script>document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.l)}catch(e){}})})</script>
+</body>
+</html>
+`;
+}
+
+// One file holding all three languages, switched by #en, #fr, #ar.
+function preview(draft) {
+  const css = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(C.T.en.title)}</title>
+<meta name="claude:search" content="Minimal personal website of Nabil Tchoulak, a Staff Engineer working on autonomous vehicles who is available for freelance work, switchable between English, French and Arabic. A single black-on-white column with selected work, highlights, experience, skills, education and contact; a CV or portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?${fontsAll}&display=swap" rel="stylesheet">
+<style>
+${css}.draft{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:9px 16px}
+</style>
 </head>
 <body>
-<header class="top">
-  <a class="me" href="${url}">${t.name}</a>
-  <nav class="langs" aria-label="Language">
-    ${langs.map(x => `<a href="${x.url}" lang="${x.l}" hreflang="${x.l}" data-l="${x.l}"${x.l === l ? ' class="on" aria-current="page"' : ''}>${x.label}</a>`).join('\n    ')}
-  </nav>
-</header>
-<main>
-  <section class="intro">
-    <h1>${t.name}</h1>
-    <p class="role">${t.role}</p>
-    ${t.bio.map(x => `<p class="b">${x}</p>`).join('\n    ')}
-    <div class="avail">${t.avail}</div>
-    ${contacts}
-  </section>
-  <section><blockquote>${t.quote}<cite>${t.quoteBy}</cite></blockquote></section>
-  <section><h2>${t.hWork}</h2><ul class="offer">${t.offer.map(x => `<li>${x}</li>`).join('')}</ul></section>
-  <section><h2>${t.hFigs}</h2><div class="figs">${t.figs.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>
-${projects.length ? `  <section id="work"><h2>${t.hProj}</h2>${projects.map(p => `<div class="proj"><h3>${p[l].t}</h3>${p[l].x ? `<p>${p[l].x}</p>` : ''}${video(p.video, p[l].t, t.watch)}</div>`).join('')}</section>\n` : ''}  <section><h2>${t.hExp}</h2>${t.jobs.map(j => `<div class="row"><div class="d">${j.d}</div><div><h3>${j.t}</h3><div class="c">${j.c}</div><p>${j.s}</p><ul>${j.b.map(([h, x]) => `<li><b>${h}.</b> ${x}</li>`).join('')}</ul></div></div>`).join('')}</section>
-  <section><h2>${t.hSk}</h2><dl class="sk">${t.sk.map(([h, k]) => `<div><dt>${h}</dt><dd class="ltr">${C.skills[k]}</dd></div>`).join('')}</dl></section>
-  <section><h2>${t.hEdu}</h2>${t.edu.map(([y, a, b]) => `<div class="row"><div class="d">${y}</div><div><h3>${a}</h3>${b ? `<div class="c">${b}</div>` : ''}</div></div>`).join('')}</section>
-  <section id="contact"><h2>${t.hCon}</h2><p>${t.con}</p>${contacts}</section>
-</main>
-<footer>${t.foot}</footer>
-<script>document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lang',a.dataset.l)}catch(e){}})})</script>
+${draft ? '<div class="draft">Draft preview: these changes are not on the live site yet.</div>\n' : ''}${langs.map(x => `<div class="site" lang="${x.l}" dir="${x.dir}"${x.l === 'en' ? '' : ' hidden'}>\n${body(x.l, false)}\n</div>`).join('\n')}
+<script>
+{
+  const show = () => {
+    const h = location.hash.slice(1), l = ['en', 'fr', 'ar'].includes(h) ? h : 'en';
+    for (const d of document.querySelectorAll('.site')) d.hidden = d.lang !== l;
+    document.documentElement.lang = l;
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
 </body>
 </html>
 `;
@@ -100,3 +158,9 @@ ${langs.map(x => `  <url><loc>${SITE}${x.url}</loc>${langs.map(y => `<xhtml:link
 `);
 fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', langs.map(x => x.url).join(', '));
+
+const i = process.argv.indexOf('--preview');
+if (i > -1 && process.argv[i + 1]) {
+  fs.writeFileSync(process.argv[i + 1], preview(process.argv.includes('--draft')));
+  console.log('Preview written to', process.argv[i + 1]);
+}

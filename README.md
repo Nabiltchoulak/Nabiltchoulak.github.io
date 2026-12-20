@@ -10,6 +10,19 @@ Minimal personal site in English, French and Arabic, served by GitHub Pages.
 node build.js
 ```
 
-To add a project video, add an entry to `projects` in `src/content.js` with a YouTube or Vimeo link and a title and short text in each language. The section appears once it has entries.
+## Selected work: videos, images and links
 
-When the custom domain is ready, set `SITE` in `build.js`, add a `CNAME` file with the domain, rebuild and push.
+Each entry in `projects` in `src/content.js` can have:
+
+- `video`: a YouTube or Vimeo link, or a LinkedIn embed link (on the LinkedIn post, choose "Embed this post" and copy the `https://www.linkedin.com/embed/feed/update/urn:li:...` address). Any other link is shown as a "Watch the video" link.
+- `link`: the official announcement, shown as a "Read the announcement" link.
+- `image`: a file in the `img/` folder, such as `img/nexsys.jpg`. Use only images you have the right to publish.
+- a title (`t`), text (`x`) and, with an image, a short description of it (`alt`) in each language.
+
+## Preview
+
+`node build.js --preview /path/to/preview.html --draft` also writes one file holding all three languages (switched with `#en`, `#fr`, `#ar`), for checking changes before they go live.
+
+## Custom domain
+
+When the domain is ready, set `SITE` in `build.js`, add a `CNAME` file with the domain, rebuild and push.
