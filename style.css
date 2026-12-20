@@ -172,6 +172,8 @@ blockquote cite{display:block;font-style:normal;color:var(--mute);font-size:15px
 .video figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
 .video.li iframe{aspect-ratio:auto;height:560px}
+.video video{display:block;width:100%;height:auto;max-height:78vh;border-radius:14px;background:#000}
+.proj .video{margin:6px 0 16px}
 
 /* timeline charts: a label column and a track with one column per month or year */
 .gx,.gantt li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:center}

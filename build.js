@@ -88,13 +88,24 @@ const org = o => `<div class="org"><h3>${esc(o.h)}</h3>
 // How often things happen: one group of dots per week
 const rhythm = r => `<div class="rhythm"><h3>${esc(r.h)}</h3><ul>${r.rows.map(([a, b, w]) => `<li><span class="rl"><b>${esc(a)}</b><small>${esc(b)}</small></span><span class="rd" aria-hidden="true">${w.map(n => `<span>${'<i></i>'.repeat(n)}</span>`).join('')}</span></li>`).join('')}</ul><p class="note">${esc(r.note)}</p></div>`;
 
-// A video: a poster that becomes the player when clicked on the website, and a plain link in the preview.
+// A video. A file in the vid/ folder (MP4 or WebM) plays right in the page, in the preview too.
+// A YouTube, Vimeo or LinkedIn link shows a poster that becomes the player when clicked on the
+// website; the preview cannot load other sites' players, so there it is a plain link.
+const isFile = u => /^\/?vid\/[\w.-]+\.(mp4|webm)$/i.test(u);
 function media(url, title, caption, t, live) {
   if (!url) return '';
+  const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
+  if (isFile(url)) {
+    const src = (live ? '/' : '') + url.replace(/^\//, '');
+    const poster = src.replace(/\.\w+$/, '.jpg');
+    const type = /webm$/i.test(src) ? 'video/webm' : 'video/mp4';
+    const hasPoster = fs.existsSync(path.join(__dirname, url.replace(/^\//, '').replace(/\.\w+$/, '.jpg')));
+    return `<figure class="video"><video controls playsinline preload="metadata"${hasPoster ? ` poster="${esc(poster)}"` : ''} aria-label="${esc(title)}"><source src="${esc(src)}" type="${type}"><a href="${esc(src)}">${esc(t.watch)}</a></video>${cap}</figure>`;
+  }
   const e = embed(url);
   const src = e ? e.src + (e.li ? '' : '?autoplay=1') : '';
   const data = live && e ? ` data-src="${esc(src)}"${e.li ? ' data-li="1"' : ''}` : '';
-  return `<figure class="video"><a class="vf" href="${esc(url)}" target="_blank" rel="noopener"${data} aria-label="${esc(t.watch)}: ${esc(title)}"><span class="play" aria-hidden="true"></span><span class="vt"${ascii(title) ? ' dir="ltr"' : ''}>${esc(title)}</span></a>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="video"><a class="vf" href="${esc(url)}" target="_blank" rel="noopener"${data} aria-label="${esc(t.watch)}: ${esc(title)}"><span class="play" aria-hidden="true"></span><span class="vt"${ascii(title) ? ' dir="ltr"' : ''}>${esc(title)}</span></a>${cap}</figure>`;
 }
 
 // live: the pages served on the website. Otherwise the preview, which cannot play
@@ -112,7 +123,7 @@ function project(p, l, t, live) {
       <h3>${esc(a.t)}</h3>
       ${a.x ? `<p>${esc(a.x)}</p>` : ''}
       ${a.steps ? `<ol class="steps">${a.steps.map(([w, s]) => `<li><span class="w">${esc(w)}</span>${esc(s)}</li>`).join('')}</ol>` : ''}
-      ${media(p.video, a.t, '', t, live)}
+      ${[].concat(p.video || []).map((v, i) => media(v, a.t, (a.vcap || [])[i] || '', t, live)).join('')}
       ${more.length ? `<p class="more">${more.join('')}</p>` : ''}
     </div>
   </article>`;

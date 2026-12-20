@@ -10,11 +10,10 @@ module.exports = {
 email: "tchoulaknabil@gmail.com",
 links: [["LinkedIn","https://www.linkedin.com/in/nabil-tchoulak"],["GitHub","https://github.com/Nabiltchoulak"]],
 
-// Video shown under "What I do": a YouTube or Vimeo link, or a LinkedIn embed link.
-video: {url:"https://www.youtube.com/watch?v=EtIxwgmq-GI",
-  en:{t:"Oxa Driver. From Code to Road", c:"A film by Oxa about Oxa Driver, the self-driving software my team turns into products."},
-  fr:{t:"Oxa Driver. From Code to Road", c:"Un film d'Oxa sur Oxa Driver, le logiciel de conduite autonome que mon équipe transforme en produits."},
-  ar:{t:"Oxa Driver. From Code to Road", c:"فيلم من Oxa عن Oxa Driver، برنامج القيادة الذاتية الذي يحوّله فريقي إلى منتجات."}},
+// Video shown under "What I do" (none for now): a YouTube or Vimeo link, or a LinkedIn embed link,
+// with a title (t) and caption (c) in each language, e.g.
+// video: {url:"https://www.youtube.com/watch?v=...", en:{t:"...", c:"..."}, fr:{...}, ar:{...}},
+video: null,
 
 // Selected work. Each project can have:
 //   art:   the line drawing shown with it ("tractor" or "solar", see src/art.js)
