@@ -99,9 +99,10 @@ function body(l, live) {
         ${t.layers.map(([name,example],i)=>`${i===0||i===4?`<small class="band">${esc(t.groups[i===0?0:1])}</small>
           `:''}<input type="radio" id="${id('layer-'+i)}" name="${id('layers')}" aria-controls="${id('example-'+i)}"${i?'':' checked'}>
           <label for="${id('layer-'+i)}"><b>${esc(name)}</b><span>${esc(example)}</span></label>`).join('\n          ')}
-        ${t.layers.map(([name,,title,desc],i)=>`<div class="example" id="${id('example-'+i)}">
+        ${t.layers.map(([name,,title,role,example],i)=>`<div class="example" id="${id('example-'+i)}">
           <div class="drawing" dir="ltr">${illustrate(i)}</div>
-          <div><small>${esc(name)}</small><h3>${esc(title)}</h3><p>${esc(desc)}</p></div>
+          <div><small>${esc(name)}</small><h3>${esc(title)}</h3><p>${esc(role)}</p>
+          <div class="case"><small>${esc(t.exampleLabel)}</small><p>${esc(example)}</p></div></div>
         </div>`).join('')}
       </fieldset>
       <article><div class="visual">${slot(3)}</div><div><h3>${esc(t.leadership)}</h3><p>${esc(t.lead)}</p>

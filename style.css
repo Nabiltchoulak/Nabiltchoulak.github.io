@@ -120,3 +120,5 @@ article:has(.outcomes){align-items:start}
  .example{grid-template-columns:1fr;gap:14px;padding-top:12px}
  .drawing{width:min(100%,420px);margin:auto}
 }
+.example .case{border-inline-start:2px solid #96bde6;padding-inline-start:15px;margin-top:16px}
+.example .case p{margin-top:3px}
