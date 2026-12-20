@@ -1,477 +1,324 @@
-// All the words on the site live here. Edit this file, then run: node build.js
-// Lists made only of tool names stay in English on every page.
-const tools = {
-  ml: "PyTorch, TensorFlow, OpenCV, SLAM / odometry, TensorRT, Vertex AI",
-  sys: "ROS / ROS 2, Docker, Kubernetes, Linux, AWS, GCP, BigQuery",
-  lang: "C++, Python, Bash, MATLAB"
+// Shared assets and localised credentials.
+const site = {
+  "email": "tchoulaknabil@gmail.com",
+  "photo": "img/face.jpg",
+  "links": [
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/nabil-tchoulak"
+    ],
+    [
+      "GitHub",
+      "https://github.com/Nabiltchoulak"
+    ]
+  ],
+  "projects": [
+    {
+      "art": "tractor",
+      "image": "img/nexsys-yt193.jpg",
+      "link": "https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
+      "en": {
+        "alt": "A purple and silver Terberg terminal tractor marked ‘Driven by Oxa’, with a sensor mast, in front of a weathered aircraft hangar marked D3, with traffic cones"
+      },
+      "fr": {
+        "alt": "Un tracteur de terminal Terberg violet et argent marqué « Driven by Oxa », avec un mât de capteurs, devant un vieux hangar d'aviation marqué D3, entouré de cônes de signalisation"
+      },
+      "ar": {
+        "alt": "جرّار محطات بنفسجي وفضي من صنع Terberg مكتوب عليه «Driven by Oxa»، مع سارية مستشعرات، أمام حظيرة طائرات قديمة تحمل الرمز D3، وحوله أقماع مرورية"
+      }
+    },
+    {
+      "art": "solar",
+      "image": "",
+      "link": "https://oxa.tech/news-and-insights/oxa-and-bradshaw-ev-collaborate-to-accelerate-industrial-mobility-automation-with-self-driving-vehicles/",
+      "en": {
+        "alt": "Drawing of a self-driving utility vehicle inspecting solar panels"
+      },
+      "fr": {
+        "alt": "Dessin d'un véhicule utilitaire autonome inspectant des panneaux solaires"
+      },
+      "ar": {
+        "alt": "رسم لمركبة خدمات ذاتية القيادة تفحص ألواحًا شمسية"
+      }
+    }
+  ],
+  "T": {
+    "en": {
+      "name": "Nabil Tchoulak",
+      "photoAlt": "Portrait of Nabil Tchoulak",
+      "card": [
+        "Staff Engineer at Oxa"
+      ],
+      "hProj": "Selected work",
+      "watch": "Watch the video",
+      "read": "Read Oxa's announcement",
+      "hExp": "Experience",
+      "jobs": [
+        {
+          "d": "Mar 2026 – present",
+          "t": "Staff Engineer",
+          "c": "Oxa, Oxford"
+        },
+        {
+          "d": "Oct 2023 – Mar 2026",
+          "t": "Senior Solutions Engineer",
+          "c": "Oxa (formerly Oxbotica), Oxford"
+        },
+        {
+          "d": "Nov 2021 – Oct 2023",
+          "t": "Software Engineer, Proofs of Concept",
+          "c": "Oxbotica / Oxa, Oxford"
+        },
+        {
+          "d": "Mar – Sep 2021",
+          "t": "Computer Vision Engineer, Graduate Internship",
+          "c": "Parrot, Paris"
+        }
+      ],
+      "hEdu": "Education and awards",
+      "edu": [
+        [
+          "2025",
+          "Google Professional Machine Learning Engineer",
+          "Certification"
+        ],
+        [
+          "2021",
+          "MSc, Control, Signal and Image Processing",
+          "Université Paris-Saclay (CentraleSupélec)"
+        ],
+        [
+          "2020",
+          "MSc, Computer Engineering",
+          "École Nationale Polytechnique"
+        ],
+        [
+          "2019",
+          "Top 7%, AlphaPilot AI Drone Challenge",
+          ""
+        ],
+        [
+          "2018",
+          "2nd worldwide, Eurobot Robotics Competition",
+          ""
+        ]
+      ],
+      "hCon": "Contact",
+      "con": "I'm always happy to talk about autonomous systems, computer vision and robotics.",
+      "foot": "© 2026 Nabil Tchoulak · Oxford, United Kingdom"
+    },
+    "fr": {
+      "name": "Nabil Tchoulak",
+      "photoAlt": "Portrait de Nabil Tchoulak",
+      "card": [
+        "Staff Engineer chez Oxa"
+      ],
+      "hProj": "Réalisations",
+      "watch": "Voir la vidéo",
+      "read": "Lire l'annonce d'Oxa",
+      "hExp": "Expérience",
+      "jobs": [
+        {
+          "d": "Mars 2026 – aujourd'hui",
+          "t": "Staff Engineer",
+          "c": "Oxa, Oxford"
+        },
+        {
+          "d": "Oct. 2023 – mars 2026",
+          "t": "Senior Solutions Engineer",
+          "c": "Oxa (anciennement Oxbotica), Oxford"
+        },
+        {
+          "d": "Nov. 2021 – oct. 2023",
+          "t": "Ingénieur logiciel, preuves de concept",
+          "c": "Oxbotica / Oxa, Oxford"
+        },
+        {
+          "d": "Mars – sept. 2021",
+          "t": "Ingénieur vision par ordinateur, stage de fin d'études",
+          "c": "Parrot, Paris"
+        }
+      ],
+      "hEdu": "Formation et distinctions",
+      "edu": [
+        [
+          "2025",
+          "Google Professional Machine Learning Engineer",
+          "Certification"
+        ],
+        [
+          "2021",
+          "Master, Automatique, traitement du signal et des images",
+          "Université Paris-Saclay (CentraleSupélec)"
+        ],
+        [
+          "2020",
+          "Master, Génie informatique",
+          "École Nationale Polytechnique"
+        ],
+        [
+          "2019",
+          "Top 7 %, AlphaPilot AI Drone Challenge",
+          ""
+        ],
+        [
+          "2018",
+          "2e mondial, concours de robotique Eurobot",
+          ""
+        ]
+      ],
+      "hCon": "Contact",
+      "con": "Je suis toujours heureux d'échanger sur les systèmes autonomes, la vision par ordinateur et la robotique.",
+      "foot": "© 2026 Nabil Tchoulak · Oxford, Royaume-Uni"
+    },
+    "ar": {
+      "name": "نبيل تشولاق",
+      "photoAlt": "صورة شخصية لنبيل تشولاق",
+      "card": [
+        "Staff Engineer في شركة Oxa"
+      ],
+      "hProj": "أعمال مختارة",
+      "watch": "شاهد الفيديو",
+      "read": "اقرأ إعلان Oxa",
+      "hExp": "الخبرة المهنية",
+      "jobs": [
+        {
+          "d": "مارس 2026 – الآن",
+          "t": "Staff Engineer",
+          "c": "Oxa، أكسفورد"
+        },
+        {
+          "d": "أكتوبر 2023 – مارس 2026",
+          "t": "مهندس حلول أول",
+          "c": "Oxa (سابقًا Oxbotica)، أكسفورد"
+        },
+        {
+          "d": "نوفمبر 2021 – أكتوبر 2023",
+          "t": "مهندس برمجيات، إثباتات المفهوم",
+          "c": "Oxbotica / Oxa، أكسفورد"
+        },
+        {
+          "d": "مارس – سبتمبر 2021",
+          "t": "مهندس رؤية حاسوبية، تدريب نهاية الدراسة",
+          "c": "Parrot، باريس"
+        }
+      ],
+      "hEdu": "التعليم والجوائز",
+      "edu": [
+        [
+          "2025",
+          "شهادة Google Professional Machine Learning Engineer",
+          ""
+        ],
+        [
+          "2021",
+          "ماجستير في التحكم ومعالجة الإشارات والصور",
+          "جامعة باريس-ساكلاي (CentraleSupélec)"
+        ],
+        [
+          "2020",
+          "ماجستير في هندسة الحاسوب",
+          "المدرسة الوطنية المتعددة التقنيات"
+        ],
+        [
+          "2019",
+          "ضمن أفضل 7%، تحدّي AlphaPilot للطائرات المسيّرة بالذكاء الاصطناعي",
+          ""
+        ],
+        [
+          "2018",
+          "المركز الثاني عالميًا، مسابقة Eurobot للروبوتات",
+          ""
+        ]
+      ],
+      "hCon": "تواصل معي",
+      "con": "يسعدني دائمًا الحديث عن الأنظمة الذاتية والرؤية الحاسوبية والروبوتات.",
+      "foot": "© 2026 نبيل تشولاق · أكسفورد، المملكة المتحدة"
+    }
+  }
+};
+// Add a local image path, MP4, or supported embed URL to replace a placeholder.
+site.slots = {
+  tractor: '', solar: '', perception: '', field: '', competition: ''
 };
 
-module.exports = {
-email: "tchoulaknabil@gmail.com",
-// photo: square portrait at the top of each page; the link-preview cards come from it (scripts/cards.js)
-photo: "img/face.jpg",
-links: [["LinkedIn","https://www.linkedin.com/in/nabil-tchoulak"],["GitHub","https://github.com/Nabiltchoulak"]],
-
-// Video shown under "What I do" (none for now): a YouTube or Vimeo link, or a LinkedIn embed link,
-// with a title (t) and caption (c) in each language, e.g.
-// video: {url:"https://www.youtube.com/watch?v=...", en:{t:"...", c:"..."}, fr:{...}, ar:{...}},
-video: null,
-
-// Selected work. Each project can have:
-//   art:   the line drawing shown with it ("tractor" or "solar", see src/art.js)
-//   image: a file in the img/ folder, e.g. "img/nexsys.jpg", shown instead of the drawing
-//          (only images you have the right to use), with a caption (cap) in each language
-//   video: a YouTube or Vimeo link, or a LinkedIn embed link (LinkedIn post menu > "Embed this post")
-//   link:  the official announcement
-// plus, in each language: title (t), summary (x), dated steps, and a description of the picture (alt).
-projects: [
- {art:"tractor", image:"img/nexsys-yt193.jpg", video:"", link:"https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
-  en:{t:"Oxa NexSys, a certified autonomous terminal tractor",
-      x:"NexSys is Oxa's complete autonomous system for industrial vehicles: sensors and compute, the Oxa Driver software for perception, reasoning and vehicle control, and fleet oversight, so the vehicle runs with no one on board. On this Terberg terminal tractor, TÜV SÜD certified its AI-based safety functions, perception and collision avoidance, under the EU Machinery Regulation.",
-      cap:"A Terberg terminal tractor driven by Oxa, at an airfield test site",
-      alt:"A purple and silver Terberg terminal tractor marked ‘Driven by Oxa’, with a sensor mast, in front of a weathered aircraft hangar marked D3, with traffic cones",
-      steps:[["Aug 2026","Set up two days of driver-out testing at an off-site airfield, built around a GPS-free mapping workflow, with driver-out laps as a rehearsal for the Dubai port"],
-             ["Aug–Dec 2026","Shaped and led my team's part in the first phase of the Dubai port programme: UK testing of the planned workflow, commissioning, teach-and-repeat autonomy and feature testing"],
-             ["Aug–Nov 2026","Put the tractors on nightly testing: the nightly build tested every day from late August, then a nightly shakedown three times a week from mid-October, catching repeatable failures early"],
-             ["Sep 2026","Flagged a commissioning crunch for the Dubai vehicles and proposed the fix: new joiners in customer solutions led it from our commissioning manual, with my team on escalation"],
-             ["Sep–Oct 2026","Led my team in defining and running the TÜV SÜD witnessed tests, and in continuously assessing the system against them. Every test case run on 12 October passed"],
-             ["Nov 2026","Brought up the first full autonomy kits of the new hardware generation, from bench rigs to calibrated, driver-out tractors in just over three weeks, proving local calibration, configuration management and new safety relays"],
-             ["Nov 2026","Remotely led the team on the ground that received the first tractors for Dubai: commissioned in a record 3 days, then moved into regular running"],
-             ["Nov–Dec 2026","Set how new software reaches them: each release is validated in the UK first, where many developers can iterate quickly, then one tractor trials it while another stays on a known-good build. New builds every three to four days, then twice a week from December"],
-             ["Dec 2026","Oxa announces NexSys, the world's first machinery with Physical AI certified by TÜV SÜD for functional safety. The first phase in Dubai closes with the tractors in ongoing first operations"],
-             ["Now","Going into live port operations in Dubai with SHIFFT"]]},
-  fr:{t:"Oxa NexSys, un tracteur de terminal autonome certifié",
-      x:"NexSys est le système autonome complet d'Oxa pour les véhicules industriels : capteurs et calcul, le logiciel Oxa Driver pour la perception, le raisonnement et le contrôle du véhicule, et la supervision de flotte, pour que le véhicule roule sans personne à bord. Sur ce tracteur de terminal Terberg, TÜV SÜD a certifié ses fonctions de sécurité fondées sur l'IA, la perception et l'évitement de collisions, au titre du règlement européen sur les machines.",
-      cap:"Un tracteur de terminal Terberg piloté par Oxa, sur un aérodrome servant de site d'essai",
-      alt:"Un tracteur de terminal Terberg violet et argent marqué « Driven by Oxa », avec un mât de capteurs, devant un vieux hangar d'aviation marqué D3, entouré de cônes de signalisation",
-      steps:[["Août 2026","Organisation de deux jours d'essais sans conducteur sur un aérodrome extérieur, autour d'une cartographie sans GPS, avec des tours sans conducteur en répétition pour le port de Dubaï"],
-             ["Août–déc. 2026","J'ai défini et dirigé la part de mon équipe dans la première phase du programme portuaire de Dubaï : essais au Royaume-Uni du flux de travail prévu, mise en service, autonomie par apprentissage et répétition de trajets (teach-and-repeat) et essais des fonctionnalités"],
-             ["Août–nov. 2026","Mise en place des essais nocturnes sur les tracteurs : la version de la nuit testée chaque jour dès fin août, puis un rodage nocturne trois fois par semaine dès la mi-octobre, qui repère tôt les défaillances reproductibles"],
-             ["Sept. 2026","J'ai signalé un risque d'embouteillage pour la mise en service des véhicules de Dubaï et proposé la solution : de nouveaux arrivants de l'équipe solutions clients l'ont menée à partir de notre manuel de mise en service, avec mon équipe en renfort"],
-             ["Sept.–oct. 2026","J'ai conduit mon équipe à définir et mener les essais réalisés devant TÜV SÜD, et à évaluer en continu le système au regard de ces essais. Tous les cas d'essai exécutés le 12 octobre ont réussi"],
-             ["Nov. 2026","Montée en service des premiers kits d'autonomie complets de la nouvelle génération matérielle : du banc d'essai à des tracteurs calibrés et sans conducteur en un peu plus de trois semaines, validant la calibration locale, la gestion de configuration et de nouveaux relais de sécurité"],
-             ["Nov. 2026","J'ai dirigé à distance l'équipe sur place qui a réceptionné les premiers tracteurs destinés à Dubaï : mise en service en 3 jours, un record, puis passage en fonctionnement régulier"],
-             ["Nov.–déc. 2026","Définition de la livraison des nouveaux logiciels : chaque version est d'abord validée au Royaume-Uni, où de nombreux développeurs peuvent itérer vite, puis un tracteur l'essaie tandis qu'un autre reste sur une version éprouvée. Nouvelles versions tous les trois à quatre jours, puis deux fois par semaine dès décembre"],
-             ["Déc. 2026","Oxa annonce NexSys, la première machine au monde dotée d'IA physique certifiée par TÜV SÜD pour la sécurité fonctionnelle. La première phase à Dubaï se clôt avec les tracteurs en premières opérations continues"],
-             ["Aujourd'hui","Entrée en exploitation portuaire à Dubaï avec SHIFFT"]]},
-  ar:{t:"Oxa NexSys، جرّار محطات حاويات ذاتي القيادة ومعتمد",
-      x:"NexSys هو نظام القيادة الذاتية المتكامل من Oxa للمركبات الصناعية: المستشعرات ووحدات الحوسبة، وبرنامج Oxa Driver للإدراك والاستدلال والتحكم في المركبة، والإشراف على الأسطول، لتعمل المركبة دون أي شخص على متنها. وعلى جرّار المحطات هذا من صنع Terberg، اعتمدت TÜV SÜD وظائف السلامة القائمة على الذكاء الاصطناعي فيه، أي الإدراك وتفادي الاصطدام، وفق لائحة الآلات الأوروبية.",
-      cap:"جرّار محطات من صنع Terberg تقوده Oxa، في مطار يُستخدم موقعًا للاختبار",
-      alt:"جرّار محطات بنفسجي وفضي من صنع Terberg مكتوب عليه «Driven by Oxa»، مع سارية مستشعرات، أمام حظيرة طائرات قديمة تحمل الرمز D3، وحوله أقماع مرورية",
-      steps:[["أغسطس 2026","نظّمت يومين من الاختبارات دون سائق في مطار خارج مواقعنا، حول سير عمل لرسم الخرائط دون GPS، مع جولات دون سائق كتمرين لما يتطلبه ميناء دبي"],
-             ["أغسطس – ديسمبر 2026","صغت وقدت دور فريقي في المرحلة الأولى من برنامج ميناء دبي: اختبار سير العمل المخطط له في المملكة المتحدة، والتجهيز للتشغيل، والقيادة الذاتية بأسلوب التعليم والتكرار (teach-and-repeat)، واختبار الميزات"],
-             ["أغسطس – نوفمبر 2026","وضعت الجرّارات على اختبار ليلي: اختبار يومي للإصدار الليلي منذ أواخر أغسطس، ثم تشغيل تجريبي ليلي ثلاث مرات أسبوعيًا منذ منتصف أكتوبر، يكشف الأعطال المتكرّرة مبكرًا"],
-             ["سبتمبر 2026","نبّهت إلى ضغط في تجهيز مركبات دبي واقترحت الحل: تولّى منضمّون جدد إلى فريق حلول العملاء التجهيز اعتمادًا على دليل التجهيز لدينا، مع دعم فريقي عند الحاجة"],
-             ["سبتمبر – أكتوبر 2026","قدت فريقي في تحديد الاختبارات التي جرت بحضور TÜV SÜD وتنفيذها، وفي تقييم النظام باستمرار وفقها. ونجحت كل حالات الاختبار التي نُفّذت في 12 أكتوبر"],
-             ["نوفمبر 2026","شغّلت أولى أطقم القيادة الذاتية الكاملة من الجيل الجديد من العتاد: من منصّات الاختبار إلى جرّارات معايَرة تعمل دون سائق في ما يزيد قليلًا على ثلاثة أسابيع، ما أثبت المعايرة المحلية وإدارة الإعدادات ومرحّلات السلامة الجديدة"],
-             ["نوفمبر 2026","قدت عن بُعد الفريق الميداني الذي استلم أولى الجرّارات المتجهة إلى دبي: جُهّزت للتشغيل في 3 أيام، وهو رقم قياسي، ثم انتقلت إلى التشغيل المنتظم"],
-             ["نوفمبر – ديسمبر 2026","حدّدت طريقة إيصال البرمجيات الجديدة إليها: يُتحقق من كل إصدار أولًا في المملكة المتحدة، حيث يستطيع مطوّرون كثيرون التكرار بسرعة، ثم يجرّبه جرّار بينما يبقى آخر على إصدار مُجرَّب. إصدارات جديدة كل ثلاثة إلى أربعة أيام، ثم مرتين أسبوعيًا منذ ديسمبر"],
-             ["ديسمبر 2026","أعلنت Oxa عن NexSys، أول آلة في العالم تعمل بالذكاء الاصطناعي المادي وتعتمدها TÜV SÜD للسلامة الوظيفية. واختُتمت المرحلة الأولى في دبي والجرّارات في أولى عملياتها المستمرة"],
-             ["الآن","دخول الخدمة في عمليات الموانئ في دبي مع SHIFFT"]]}},
- {art:"solar", image:"", video:"", link:"https://oxa.tech/news-and-insights/oxa-and-bradshaw-ev-collaborate-to-accelerate-industrial-mobility-automation-with-self-driving-vehicles/",
-  en:{t:"Autonomous asset monitoring for solar farms",
-      x:"A self-driving Club Car Carryall 500 that monitors assets on solar farms. I enabled and guided its scoping and design, and owned its validation and deployment, including remote operation with a remote stop in under a second.",
-      alt:"Drawing of a self-driving utility vehicle inspecting solar panels",
-      steps:[["2021–23","Proof of concept for bp on solar farms"],
-             ["2023–26","Technical lead through several product iterations, cutting hardware cost per vehicle by 40% by consolidating compute and sensors"],
-             ["May 2025","Oxa and Bradshaw EV announce their collaboration, which includes this vehicle"],
-             ["Jan 2026","Led the demo that won agreement in principle to sign the declaration of conformity, then drove the remaining human-detection and remote-recovery work"],
-             ["Jan–Feb 2026","Beta and robustness testing at customer solar sites, including data collection and a beta demo of the end-to-end remote-operations workflow, which I led"],
-             ["Mar 2026","UKCA and CE marks, after closing the remote-operation requirements: clearing soft stops, recovering from faults and stopping the vehicle remotely in under a second"],
-             ["Apr 2026","Led its CE-marked release line"],
-             ["May 2026","Scoped its next deployment, from fixes and the independent safety layer to data slicing on the vehicle and CE re-validation; we rebuilt from a fresh baseline and repeated the safety testing"],
-             ["Aug 2026","Co-delivered the software for its first remote operations at a customer site, then owned the follow-through: around 15 field fixes reviewed, merged and released within a month, so customer support only receives official releases"]]},
-  fr:{t:"Surveillance autonome d'actifs pour les fermes solaires",
-      x:"Un Club Car Carryall 500 autonome qui surveille les actifs des fermes solaires. J'ai rendu possibles et guidé son cadrage et sa conception, et j'ai porté sa validation et son déploiement, y compris l'exploitation à distance avec un arrêt à distance en moins d'une seconde.",
-      alt:"Dessin d'un véhicule utilitaire autonome inspectant des panneaux solaires",
-      steps:[["2021–2023","Preuve de concept pour bp sur des fermes solaires"],
-             ["2023–2026","Responsable technique sur plusieurs itérations du produit, avec un coût matériel par véhicule réduit de 40 % grâce à la consolidation du calcul et des capteurs"],
-             ["Mai 2025","Oxa et Bradshaw EV annoncent leur collaboration, qui inclut ce véhicule"],
-             ["Janv. 2026","J'ai mené la démonstration qui a obtenu l'accord de principe pour signer la déclaration de conformité, puis piloté les derniers travaux de détection des personnes et de reprise à distance"],
-             ["Janv.–févr. 2026","Essais bêta et de robustesse sur des sites solaires clients, avec collecte de données et une démonstration bêta, que j'ai menée, du flux complet d'exploitation à distance"],
-             ["Mars 2026","Marquages UKCA et CE, après avoir bouclé les exigences d'exploitation à distance : lever les arrêts doux, reprendre après une panne et arrêter le véhicule à distance en moins d'une seconde"],
-             ["Avr. 2026","Responsable de sa ligne de version marquée CE"],
-             ["Mai 2026","Cadrage de son prochain déploiement, des correctifs et de la couche de sécurité indépendante au découpage des données sur le véhicule et à la revalidation CE ; nous sommes repartis d'une base neuve et avons refait les essais de sécurité"],
-             ["Août 2026","Co-livraison du logiciel de sa première exploitation à distance sur le site d'un client, puis suivi jusqu'au bout : une quinzaine de correctifs terrain revus, intégrés et livrés en un mois, pour que le support client ne reçoive que des versions officielles"]]},
-  ar:{t:"المراقبة الذاتية للأصول في محطات الطاقة الشمسية",
-      x:"مركبة Club Car Carryall 500 ذاتية القيادة تراقب الأصول في محطات الطاقة الشمسية. أتحت تحديد نطاقها وتصميمها ووجّهتهما، وتولّيت بنفسي التحقق منها ونشرها، بما في ذلك تشغيلها عن بُعد مع إيقافها عن بُعد في أقل من ثانية.",
-      alt:"رسم لمركبة خدمات ذاتية القيادة تفحص ألواحًا شمسية",
-      steps:[["2021–2023","إثبات المفهوم لشركة bp في محطات الطاقة الشمسية"],
-             ["2023–2026","قائد تقني عبر عدة إصدارات من المنتج، مع خفض تكلفة العتاد لكل مركبة بنسبة 40% بدمج وحدات الحوسبة والمستشعرات"],
-             ["مايو 2025","أعلنت Oxa وBradshaw EV تعاونهما، الذي يشمل هذه المركبة"],
-             ["يناير 2026","قدت العرض الذي نال الموافقة المبدئية على توقيع إعلان المطابقة، ثم قدت ما تبقّى من أعمال كشف الأشخاص والاستعادة عن بُعد"],
-             ["يناير – فبراير 2026","اختبارات النسخة التجريبية والمتانة في مواقع العملاء الشمسية، شملت جمع البيانات وعرضًا تجريبيًا قدته لسير عمل التشغيل عن بُعد من البداية إلى النهاية"],
-             ["مارس 2026","الحصول على علامتي UKCA وCE بعد استيفاء متطلبات التشغيل عن بُعد: رفع التوقفات اللينة، والتعافي من الأعطال، وإيقاف المركبة عن بُعد في أقل من ثانية"],
-             ["أبريل 2026","قدت خط إصدارها الحاصل على علامة CE"],
-             ["مايو 2026","حدّدت نطاق نشرها التالي، من الإصلاحات وطبقة السلامة المستقلة إلى تقطيع البيانات على المركبة وإعادة التحقق وفق CE، وأعدنا البناء من قاعدة جديدة وكرّرنا اختبارات السلامة"],
-             ["أغسطس 2026","شاركت في تسليم البرمجيات لأول تشغيل عن بُعد في موقع أحد العملاء، ثم تولّيت المتابعة: نحو 15 إصلاحًا ميدانيًا رُوجعت ودُمجت وأُصدرت خلال شهر، حتى لا يتسلّم دعم العملاء إلا إصدارات رسمية"]]}}
-],
-
-// 2026 at a glance. at: [from, to] in months from the start of January (0) to the end of December (12),
-// or [when] for a single moment. Labels in each language.
-year: [
- {en:"Role", fr:"Poste", ar:"المنصب", rows:[
-  {at:[0,2.5], en:"Customer solutions: asset-monitoring technical lead", fr:"Solutions clients : responsable technique, surveillance d'actifs", ar:"حلول العملاء: قائد تقني لمراقبة الأصول"},
-  {at:[2.5,7.5], en:"Staff Engineer, product integration lead", fr:"Staff Engineer, responsable de l'intégration produit", ar:"Staff Engineer، قائد تكامل المنتج"},
-  {at:[7.5,12], en:"Launchpad lead", fr:"Responsable de Launchpad", ar:"قائد فريق Launchpad"}]},
- {en:"Asset monitoring", fr:"Surveillance d'actifs", ar:"مراقبة الأصول", rows:[
-  {at:[0,2], en:"Beta and robustness testing at customer solar sites", fr:"Essais bêta et de robustesse sur des sites solaires clients", ar:"اختبارات النسخة التجريبية والمتانة في مواقع العملاء"},
-  {at:[2.85], en:"UKCA and CE marks", fr:"Marquages UKCA et CE", ar:"علامتا UKCA وCE"},
-  {at:[3,4], en:"CE-marked release line", fr:"Ligne de version marquée CE", ar:"خط الإصدار الحاصل على علامة CE"},
-  {at:[4,5], en:"Next deployment scoped from a fresh baseline", fr:"Prochain déploiement cadré sur une base neuve", ar:"تحديد نطاق النشر التالي من قاعدة جديدة"},
-  {at:[7.5], en:"First remote operations at a customer site", fr:"Première exploitation à distance sur un site client", ar:"أول تشغيل عن بُعد في موقع عميل"},
-  {at:[7.5,8.5], en:"About 15 field fixes reviewed, merged and released", fr:"Une quinzaine de correctifs terrain revus, intégrés et livrés", ar:"نحو 15 إصلاحًا ميدانيًا رُوجعت ودُمجت وأُصدرت"}]},
- {en:"Terminal tractors", fr:"Tracteurs de terminal", ar:"جرّارات المحطات", rows:[
-  {at:[3,6], en:"Yard workflows integrated for a logistics customer", fr:"Flux de travail de cour intégrés pour un client logistique", ar:"دمج سير عمل الساحات لعميل في قطاع اللوجستيات"},
-  {at:[5,8], en:"Off-site airfield driver-out testing, planned from June", fr:"Essais sans conducteur sur un aérodrome, préparés dès juin", ar:"اختبارات دون سائق في مطار خارجي، خُطّط لها منذ يونيو"},
-  {at:[7,12], en:"First phase of the Dubai port programme", fr:"Première phase du programme portuaire de Dubaï", ar:"المرحلة الأولى من برنامج ميناء دبي"},
-  {at:[7.7,12], en:"Nightly testing on the tractors", fr:"Essais nocturnes sur les tracteurs", ar:"اختبارات ليلية على الجرّارات"},
-  {at:[8,10], en:"TÜV SÜD witnessed tests: every case run on 12 October passed", fr:"Essais devant TÜV SÜD : tous les cas exécutés le 12 octobre réussis", ar:"اختبارات بحضور TÜV SÜD: نجاح كل الحالات المنفّذة في 12 أكتوبر"},
-  {at:[10,11], en:"Bench rigs to driver-out tractors in under 4 weeks", fr:"Du banc aux tracteurs sans conducteur en moins de 4 semaines", ar:"من منصّات الاختبار إلى جرّارات دون سائق في أقل من 4 أسابيع"},
-  {at:[10.6], en:"Commissioned on arrival in a record 3 days", fr:"Mise en service à l'arrivée en 3 jours, un record", ar:"تجهيز للتشغيل عند الوصول في 3 أيام، وهو رقم قياسي"},
-  {at:[10,12], en:"New software every 3–4 days, then twice a week", fr:"Nouveau logiciel tous les 3 à 4 jours, puis deux fois par semaine", ar:"برمجيات جديدة كل 3 إلى 4 أيام، ثم مرتين أسبوعيًا"},
-  {at:[11.26], en:"Oxa announces NexSys and its TÜV SÜD certification", fr:"Oxa annonce NexSys et sa certification TÜV SÜD", ar:"Oxa تعلن عن NexSys واعتماده من TÜV SÜD"}]},
- {en:"Ways of working", fr:"Méthodes de travail", ar:"طرق العمل", rows:[
-  {at:[2.5], en:"Integration-readiness standard; CE tests proposed for release promotion", fr:"Standard de maturité d'intégration ; essais CE proposés pour la promotion des versions", ar:"معيار جاهزية التكامل، واقتراح إدراج اختبارات CE في ترقية الإصدارات"},
-  {at:[6,12], en:"AI-assisted engineering in the team", fr:"Ingénierie assistée par IA dans l'équipe", ar:"الهندسة بمساعدة الذكاء الاصطناعي في الفريق"},
-  {at:[7,12], en:"Daily vehicle-testing stand-up: 46 sessions by mid-December", fr:"Point quotidien sur les essais véhicules : 46 séances à la mi-décembre", ar:"اجتماع يومي لاختبار المركبات: 46 جلسة حتى منتصف ديسمبر"},
-  {at:[10,12], en:"Weekly cross-team review of what blocks vehicle testing", fr:"Revue hebdomadaire inter-équipes de ce qui bloque les essais", ar:"مراجعة أسبوعية بين الفرق لعوائق اختبار المركبات"},
-  {at:[10,12], en:"Test-platform registry and self-service booking spec", fr:"Registre des plateformes d'essai et cahier des charges de réservation", ar:"سجل منصّات الاختبار ومواصفات نظام الحجز الذاتي"},
-  {at:[11.5], en:"One validation thread across simulation and vehicles", fr:"Un seul fil de validation entre simulation et véhicules", ar:"مسار تحقق واحد يجمع المحاكاة والمركبات"}]},
- {en:"Team", fr:"Équipe", ar:"الفريق", rows:[
-  {at:[6.3], en:"Launchpad reshaped into three teams", fr:"Launchpad réorganisé en trois équipes", ar:"إعادة تنظيم Launchpad في ثلاثة فرق"},
-  {at:[6,12], en:"Hiring: five people joined in Q4", fr:"Recrutement : cinq arrivées au T4", ar:"التوظيف: انضمام خمسة أشخاص في الربع الأخير"},
-  {at:[10.5], en:"Onboarding guide and ideas bank", fr:"Guide d'intégration et banque d'idées", ar:"دليل استقبال الأعضاء الجدد وبنك الأفكار"}]}
-],
-
-// Career at a glance, in years (2021.5 is mid-2021). Shown at the top of Experience.
-career: [
- {en:"Roles", fr:"Postes", ar:"المناصب", rows:[
-  {at:[2021.17,2021.75], en:"Computer Vision Engineer intern, Parrot", fr:"Stagiaire ingénieur vision par ordinateur, Parrot", ar:"متدرّب مهندس رؤية حاسوبية، Parrot"},
-  {at:[2021.83,2023.79], en:"Software Engineer, Proofs of Concept, Oxbotica / Oxa", fr:"Ingénieur logiciel, preuves de concept, Oxbotica / Oxa", ar:"مهندس برمجيات، إثباتات المفهوم، Oxbotica / Oxa"},
-  {at:[2023.79,2026.21], en:"Senior Solutions Engineer, Oxa", fr:"Senior Solutions Engineer, Oxa", ar:"مهندس حلول أول، Oxa"},
-  {at:[2026.21,2026.97], en:"Staff Engineer, Launchpad Lead, Oxa", fr:"Staff Engineer, responsable de Launchpad, Oxa", ar:"Staff Engineer، قائد فريق Launchpad، Oxa"}]},
- {en:"Education and awards", fr:"Formation et distinctions", ar:"التعليم والجوائز", rows:[
-  {at:[2018.5], en:"2nd worldwide, Eurobot", fr:"2e mondial, Eurobot", ar:"المركز الثاني عالميًا، Eurobot"},
-  {at:[2019.5], en:"Top 7%, AlphaPilot", fr:"Top 7 %, AlphaPilot", ar:"ضمن أفضل 7%، AlphaPilot"},
-  {at:[2020.5], en:"MSc, Computer Engineering, École Nationale Polytechnique", fr:"Master, Génie informatique, École Nationale Polytechnique", ar:"ماجستير في هندسة الحاسوب، المدرسة الوطنية المتعددة التقنيات"},
-  {at:[2021.5], en:"MSc, Control, Signal and Image Processing, Université Paris-Saclay", fr:"Master, Automatique, traitement du signal et des images, Université Paris-Saclay", ar:"ماجستير في التحكم ومعالجة الإشارات والصور، جامعة باريس-ساكلاي"},
-  {at:[2025.5], en:"Google Professional Machine Learning Engineer", fr:"Google Professional Machine Learning Engineer", ar:"شهادة Google Professional Machine Learning Engineer"}]}
-],
-
-// figs: [big figure, caption, small chart: "ce", "days", "weeks", "stop", "cost", "dots", "reports" or "people" (see build.js)]
-// how.rhythm.rows: [activity, how often, dots in each of four weeks]
-T: {
-en:{
-  name:"Nabil Tchoulak",
-  title:"Nabil Tchoulak",
-  desc:"Nabil Tchoulak: Staff Engineer at Oxa, leading the validation, release and deployment of autonomous vehicles, with a background in computer vision and machine learning. Based in Oxford, UK.",
-  photoAlt:"Portrait of Nabil Tchoulak",
-  card:["Staff Engineer at Oxa","Validation, release and deployment of autonomous vehicles"],
-  role:"Staff Engineer at Oxa, leading Launchpad, the team that turns self-driving software into products ready for customer sites. Based in Oxford, UK.",
-  bio:["I take robotics products from first proof of concept to real-world operation. My background is in computer vision, machine learning and systems engineering; my work today is integration, safety validation, releases and commissioning.",
-       "In 2026 two products my teams validated were CE marked: an autonomous asset-monitoring vehicle for solar farms, which went on to run remote operations at a customer site, and the Oxa NexSys terminal tractor, which Oxa announced in December as the world's first machinery with Physical AI certified by TÜV SÜD for functional safety. My team then readied those tractors for live port operations in Dubai."],
-  pipe:{h:"What I do", group:"Launchpad, my team at Oxa",
-        steps:[["Prototype","Computer vision, perception and ML proofs of concept"],
-               ["Integrate","Features combined into one system, with readiness tracked by technology readiness level"],
-               ["Validate","System and safety-function testing against CE marking requirements, on our test vehicles and tracks"],
-               ["Release","Releases built and promoted towards customer use, with nightly vehicle testing"],
-               ["Commission","Each new vehicle brought to a known configuration and calibrated until its data can be trusted"],
-               ["Operate","Deployment and remote operations at customer sites, with field issues fed back"]],
-        note:"I also set up the teams, tools and ways of working behind each stage."},
-  hFigs:"Highlights",
-  figs:[["2","CE-marked products validated by my teams in 2026","ce"],
-        ["3 days","to commission the first tractors for Dubai once they arrived, a record","days"],
-        ["Under 4 weeks","from bench rigs to calibrated, driver-out terminal tractors for Dubai","weeks"],
-        ["Under a second","to stop the asset-monitoring vehicle remotely","stop"],
-        ["40%","lower hardware cost per asset-monitoring vehicle, by consolidating compute and sensors","cost"],
-        ["46","daily vehicle-testing stand-ups by mid-December","dots"],
-        ["12 of 14","field reports I raised from vehicle testing, now resolved","reports"],
-        ["5","new people in my team in the last quarter of 2026","people"]],
-  hYear:"2026 at a glance",
-  months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  quote:"“Leads squads, spearheads technical strategies, and drives innovative solutions.”",
-  quoteBy:"SVP of Solutions, Oxa",
-  hProj:"Selected work", watch:"Watch the video", read:"Read Oxa's announcement",
-  hHow:"How I work",
-  how:{
-   rel:{h:"How new software reaches the tractors in Dubai",
-        steps:[["UK development","Many developers and quick iterations, with nightly testing on UK vehicles"],
-               ["Release","Built and promoted by my team on a short-lived branch, once proven in the UK"],
-               ["Trial tractor","One tractor on site trials the new build"],
-               ["Known-good tractor","Another stays on the last proven build"]],
-        note:"New builds every three to four days from November, then twice a week from December."},
-   blk:{h:"How I unblock vehicle testing",
-        steps:[["Blockers and field issues","Reported by my team and our customer solutions team"],
-               ["I set the priorities","Every week, checked against the pre-certification specification"],
-               ["Team leads own them","Each goes to the relevant engineering lead, with tickets routed straight to component owners"],
-               ["Weekly review","I review each lead's progress and plan to resolve it"]],
-        note:"Running since November 2026, and now extending to customer sites."},
-   team:{h:"How Launchpad is organised", top:["Launchpad","Led by me"],
-         teams:["Product integration","Systems workflow","Common team"],
-         roles:["Commissioning lead","Release maintainers"],
-         note:"Agreed with the team leads in July 2026: three teams, a dedicated commissioning lead instead of a commissioning team, and release ownership as a maintainer role."},
-   rhythm:{h:"A typical four weeks",
-           rows:[["Vehicle-testing stand-up","daily",[5,5,5,5]],
-                 ["Nightly shakedown on the tractors","3 times a week",[3,3,3,3]],
-                 ["New software to Dubai","twice a week",[2,2,2,2]],
-                 ["Cross-team review of what blocks testing","weekly",[1,1,1,1]],
-                 ["Team planning","weekly",[1,1,1,1]],
-                 ["Driver-out autonomy report","weekly",[1,1,1,1]],
-                 ["Team report","monthly",[1,0,0,0]]],
-           note:"Each group of dots is one week."}},
-  hExp:"Experience", careerLabel:"Career at a glance",
-  jobs:[
-   {d:"Mar 2026 – present",t:"Staff Engineer, Launchpad Lead",c:"Oxa, Oxford",
-    s:"I lead Launchpad, the team that takes Oxa Driver, Oxa's self-driving software, from individual features to product variants ready to deploy at customer sites. I was promoted to Staff Engineer in March 2026 to lead product integration, and took over Launchpad in August, having already run the team for several weeks.",
-    b:[["Testing and validation","I'm responsible for systems testing and validation, including test vehicles and tracks, and my team validates the system and its safety functions against CE marking requirements. I decide which teams get which vehicles, tracks and days, and steer engineers to test their own work."],
-       ["Continuous testing","Started a daily vehicle-testing stand-up for blockers, regressions and the next day's vehicle plan (46 sessions by mid-December), put the terminal tractors on nightly testing, and started one validation thread across simulation and vehicle testing, replaying real blocker cases to compare the two."],
-       ["Releases","My team builds the software releases and defines how each is promoted towards customer use. I led the release lines for the year's major versions, proposed building the safety team's CE tests into release promotion, some as replay tests, and defined the release workflow for Dubai."],
-       ["Unblocking vehicle testing","Co-created a weekly cross-team review of what blocks vehicle testing: I set the priorities and assign each blocker to the relevant team lead, then review their plan, with tickets routed straight to component owners. It brought a drive-by-wire firmware upgrade forward, set up monitoring of slow-speed pull-away events and aligned the motion planner's margins with the safety layer's. 12 of the 14 field reports I raised are resolved."],
-       ["Integration","Piloted a standard for integration readiness: statuses based on technology readiness levels, a stated test method in every integration report and one source of truth for status history. Integrated autonomous yard workflows and behaviour logic on the tractors for a logistics customer, and traced a sensor data-loss fault to its root cause on a serial line."],
-       ["Commissioning","I lead our commissioning work, bringing each newly built autonomous vehicle to a known configuration and calibrating it until its data can be trusted, and plan with vehicle engineering and our commissioning lead how new vehicles and autonomy kits are brought up."],
-       ["Building the team","Reshaped Launchpad into three teams with a dedicated commissioning lead and a release maintainer role, led its hiring (five people joined in Q4, including the commissioning lead and one internal move), wrote a ten-chapter onboarding guide and started an ideas bank rated for impact and effort."],
-       ["Tools","Built a registry of every autonomy test platform, showing which kit is on which vehicle and whether it can be tested today; specified a self-service tool for booking vehicles, safety drivers and test areas; and brought AI-assisted engineering into the team, with Claude seats, AI-assisted deep-dives and an agent playbook."],
-       ["Leadership","Weekly planning, sprint reviews and retros, 1:1s, hiring, budgets, quarterly planning and health and safety; a monthly team report and weekly driver-out autonomy reports for leadership and the board."]]},
-   {d:"Oct 2023 – Mar 2026",t:"Senior Solutions Engineer",c:"Oxa (formerly Oxbotica), Oxford",
-    s:"Technical lead for the Autonomous Asset Monitoring Solutions team. I worked with Product on data requirements and system architecture for AI-driven features, and mentored the squad delivering for bp and DHL.",
-    b:[["Product launch","Played a pivotal role in designing and delivering the autonomous asset-monitoring vehicle, the first certified solution in Oxa's history to reach General Availability."],
-       ["Innovation","Designed and deployed experimental computer-vision features, aerial mapping and indoor visual docking, from first concept to on-vehicle validation."],
-       ["Stakeholders","Ran a non-intrusive product beta alongside other business-critical operations, resolving conflicts through constructive dialogue."],
-       ["40% cost saving per asset-monitoring vehicle","Consolidated compute units and optimised sensors, simplifying manufacturing and lowering bill-of-materials cost."],
-       ["One-month turnaround","Led a complete overhaul of the vehicle build process, setting a new company benchmark for deployment speed."]]},
-   {d:"Nov 2021 – Oct 2023",t:"Software Engineer, Proofs of Concept",c:"Oxbotica / Oxa, Oxford",
-    s:"Rapid prototyping, cloud-based simulation infrastructure, and proof-of-concept delivery for prospective clients.",
-    b:[["ML data pipeline","Built hardware-accelerated simulation pipelines that generate synthetic training data at scale, covering real-world corner cases."],
-       ["Client acquisition","Delivered the end-to-end proof of concept for bp on solar farms, which led to further product roadmap discussions."],
-       ["Systems integration","Developed emulation components for third-party storage systems, enabling software validation before physical deployment."]]},
-   {d:"Mar – Sep 2021",t:"Computer Vision Engineer, Graduate Internship",c:"Parrot, Paris",
-    s:"Designed and optimised C++ computer-vision libraries for the “follow-me” feature on resource-constrained drones.",
-    b:[["Algorithm design","Built a fast real-time multiple-object tracking library within strict embedded constraints."],
-       ["Benchmarking","Evaluated state-of-the-art trackers to define the core algorithm structure for the vision perception team."]]}],
-  hSk:"Skills",
-  sk:[["Domains","Autonomous systems, computer vision, sensor fusion, systems architecture, backend development, cloud"],
-      ["Validation and safety","CE and UKCA marking, functional-safety testing, test strategy, release management, vehicle commissioning and calibration"],
-      ["ML and perception",tools.ml],
-      ["Robotics and cloud",tools.sys],
-      ["Languages",tools.lang],
-      ["Leadership","Team design, hiring, onboarding, quarterly planning, budgets"]],
-  hEdu:"Education and awards",
-  edu:[["2025","Google Professional Machine Learning Engineer","Certification"],
-       ["2021","MSc, Control, Signal and Image Processing","Université Paris-Saclay (CentraleSupélec)"],
-       ["2020","MSc, Computer Engineering","École Nationale Polytechnique"],
-       ["2019","Top 7%, AlphaPilot AI Drone Challenge",""],
-       ["2018","2nd worldwide, Eurobot Robotics Competition",""]],
-  hCon:"Contact",
-  con:"I'm always happy to talk about autonomous systems, computer vision and robotics.",
-  foot:"© 2026 Nabil Tchoulak · Oxford, United Kingdom"
-},
-fr:{
-  name:"Nabil Tchoulak",
-  title:"Nabil Tchoulak",
-  desc:"Nabil Tchoulak : Staff Engineer chez Oxa, responsable de la validation, des versions logicielles et du déploiement de véhicules autonomes, avec une formation en vision par ordinateur et apprentissage automatique. Basé à Oxford, Royaume-Uni.",
-  photoAlt:"Portrait de Nabil Tchoulak",
-  card:["Staff Engineer chez Oxa","Validation, versions logicielles et déploiement de véhicules autonomes"],
-  role:"Staff Engineer chez Oxa, à la tête de Launchpad, l'équipe qui transforme un logiciel de conduite autonome en produits prêts pour les sites clients. Basé à Oxford, Royaume-Uni.",
-  bio:["J'accompagne des produits robotiques de la première preuve de concept jusqu'à l'exploitation réelle. Je viens de la vision par ordinateur, de l'apprentissage automatique et de l'ingénierie des systèmes ; aujourd'hui, mon travail couvre l'intégration, la validation de la sécurité, les versions logicielles et la mise en service.",
-       "En 2026, deux produits validés par mes équipes ont obtenu le marquage CE : un véhicule autonome de surveillance d'actifs pour les fermes solaires, passé ensuite en exploitation à distance sur le site d'un client, et le tracteur de terminal Oxa NexSys, présenté par Oxa en décembre comme la première machine au monde dotée d'IA physique certifiée par TÜV SÜD pour la sécurité fonctionnelle. Mon équipe a ensuite préparé ces tracteurs à l'exploitation portuaire à Dubaï."],
-  pipe:{h:"Ce que je fais", group:"Launchpad, mon équipe chez Oxa",
-        steps:[["Prototyper","Preuves de concept en vision par ordinateur, perception et ML"],
-               ["Intégrer","Fonctionnalités réunies en un seul système, avec une maturité suivie par niveau de maturité technologique"],
-               ["Valider","Essais du système et de ses fonctions de sécurité au regard du marquage CE, sur nos véhicules et pistes d'essai"],
-               ["Livrer","Versions construites et promues jusqu'à l'usage client, avec des essais nocturnes sur véhicule"],
-               ["Mettre en service","Chaque véhicule neuf amené à une configuration connue et calibré jusqu'à ce que ses données soient fiables"],
-               ["Exploiter","Déploiement et exploitation à distance sur les sites clients, avec remontée des problèmes terrain"]],
-        note:"Je mets aussi en place les équipes, les outils et les méthodes de travail derrière chaque étape."},
-  hFigs:"En bref",
-  figs:[["2","produits marqués CE validés par mes équipes en 2026","ce"],
-        ["3 jours","pour mettre en service les premiers tracteurs destinés à Dubaï à leur arrivée, un record","days"],
-        ["Moins de 4 semaines","du banc d'essai à des tracteurs de terminal calibrés et sans conducteur, destinés à Dubaï","weeks"],
-        ["Moins d'une seconde","pour arrêter à distance le véhicule de surveillance d'actifs","stop"],
-        ["40 %","de coût matériel en moins par véhicule de surveillance d'actifs, grâce à la consolidation du calcul et des capteurs","cost"],
-        ["46","points quotidiens sur les essais véhicules à la mi-décembre","dots"],
-        ["12 sur 14","rapports terrain ouverts lors des essais véhicules, désormais résolus","reports"],
-        ["5","nouvelles personnes dans mon équipe au dernier trimestre 2026","people"]],
-  hYear:"2026 en un coup d'œil",
-  months:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],
-  quote:"« Dirige des équipes, porte les stratégies techniques et fait naître des solutions innovantes. »",
-  quoteBy:"SVP of Solutions, Oxa (traduit de l'anglais)",
-  hProj:"Réalisations", watch:"Voir la vidéo", read:"Lire l'annonce d'Oxa",
-  hHow:"Comment je travaille",
-  how:{
-   rel:{h:"Comment les nouveaux logiciels arrivent sur les tracteurs de Dubaï",
-        steps:[["Développement au Royaume-Uni","De nombreux développeurs et des itérations rapides, avec des essais nocturnes sur les véhicules au Royaume-Uni"],
-               ["Version","Construite et promue par mon équipe sur une branche de courte durée, une fois éprouvée au Royaume-Uni"],
-               ["Tracteur d'essai","Un tracteur sur place essaie la nouvelle version"],
-               ["Tracteur de référence","Un autre reste sur la dernière version éprouvée"]],
-        note:"Nouvelles versions tous les trois à quatre jours dès novembre, puis deux fois par semaine dès décembre."},
-   blk:{h:"Comment je débloque les essais véhicules",
-        steps:[["Blocages et problèmes terrain","Remontés par mon équipe et par notre équipe solutions clients"],
-               ["Je fixe les priorités","Chaque semaine, au regard de la spécification de pré-certification"],
-               ["Les chefs d'équipe s'en chargent","Chacun est confié au responsable technique concerné, avec des tickets transmis directement aux responsables des composants"],
-               ["Revue hebdomadaire","Je suis l'avancement et le plan de chacun pour le résoudre"]],
-        note:"En place depuis novembre 2026, et en cours d'extension aux sites clients."},
-   team:{h:"L'organisation de Launchpad", top:["Launchpad","Sous ma direction"],
-         teams:["Intégration produit","Flux de travail système","Équipe commune"],
-         roles:["Responsable de la mise en service","Mainteneurs des versions"],
-         note:"Décidée avec les chefs d'équipe en juillet 2026 : trois équipes, un responsable de la mise en service dédié plutôt qu'une équipe, et la responsabilité des versions confiée à un rôle de mainteneur."},
-   rhythm:{h:"Quatre semaines types",
-           rows:[["Point sur les essais véhicules","chaque jour",[5,5,5,5]],
-                 ["Rodage nocturne des tracteurs","3 fois par semaine",[3,3,3,3]],
-                 ["Nouveau logiciel pour Dubaï","2 fois par semaine",[2,2,2,2]],
-                 ["Revue inter-équipes des blocages","chaque semaine",[1,1,1,1]],
-                 ["Planification d'équipe","chaque semaine",[1,1,1,1]],
-                 ["Rapport d'autonomie sans conducteur","chaque semaine",[1,1,1,1]],
-                 ["Rapport d'équipe","chaque mois",[1,0,0,0]]],
-           note:"Chaque groupe de points correspond à une semaine."}},
-  hExp:"Expérience", careerLabel:"Parcours en un coup d'œil",
-  jobs:[
-   {d:"Mars 2026 – aujourd'hui",t:"Staff Engineer, responsable de Launchpad",c:"Oxa, Oxford",
-    s:"Je dirige Launchpad, l'équipe qui fait passer Oxa Driver, le logiciel de conduite autonome d'Oxa, de fonctionnalités isolées à des variantes de produit prêtes à être déployées sur les sites clients. Promu Staff Engineer en mars 2026 pour diriger l'intégration produit, j'ai pris la tête de Launchpad en août, après avoir déjà dirigé l'équipe pendant plusieurs semaines.",
-    b:[["Essais et validation","Je suis responsable des essais système et de la validation, y compris des véhicules et pistes d'essai ; mon équipe valide le système et ses fonctions de sécurité au regard du marquage CE. Je décide quelles équipes obtiennent quels véhicules, pistes et jours, et j'incite les ingénieurs à tester leur propre travail."],
-       ["Essais continus","Mise en place d'un point quotidien sur les essais véhicules pour les blocages, les régressions et le plan du lendemain (46 séances à la mi-décembre), d'essais nocturnes pour les tracteurs de terminal et d'un fil de validation unique entre simulation et essais véhicules, qui rejoue de vrais cas bloquants pour comparer les deux."],
-       ["Versions logicielles","Mon équipe construit les versions logicielles et définit comment chacune est promue jusqu'à l'usage client. J'ai porté les lignes de version des principales versions de l'année, proposé d'intégrer les essais CE de l'équipe sécurité à la promotion des versions, certains sous forme de rejeu, et défini le processus de livraison pour Dubaï."],
-       ["Débloquer les essais","Co-création d'une revue hebdomadaire inter-équipes de ce qui bloque les essais véhicules : je fixe les priorités et confie chaque blocage au chef d'équipe concerné, puis je suis son plan, avec des tickets transmis directement aux responsables des composants. Elle a permis d'avancer une mise à jour du micrologiciel drive-by-wire, de surveiller les démarrages à basse vitesse et d'aligner les marges du planificateur de trajectoire sur celles de la couche de sécurité. 12 des 14 rapports terrain que j'ai ouverts sont résolus."],
-       ["Intégration","Pilote d'un standard de maturité d'intégration : des statuts fondés sur les niveaux de maturité technologique, une méthode d'essai explicite dans chaque rapport d'intégration et une source unique pour l'historique des statuts. Intégration des flux de travail de cour et de la logique de comportement sur les tracteurs pour un client logistique, et diagnostic d'une perte de données capteur jusqu'à sa cause, sur une liaison série."],
-       ["Mise en service","Je dirige notre travail de mise en service : amener chaque nouveau véhicule autonome à une configuration connue et le calibrer jusqu'à ce que ses données soient fiables, et planifier avec l'ingénierie véhicule et notre responsable de la mise en service l'arrivée des nouveaux véhicules et kits d'autonomie."],
-       ["Construire l'équipe","Réorganisation de Launchpad en trois équipes, avec un responsable de la mise en service dédié et un rôle de mainteneur des versions ; pilotage des recrutements (cinq arrivées au T4, dont le responsable de la mise en service et une mobilité interne) ; rédaction d'un guide d'intégration en dix chapitres et création d'une banque d'idées notées selon leur impact et leur effort."],
-       ["Outils","Registre de toutes les plateformes d'essai d'autonomie, indiquant quel kit est sur quel véhicule et s'il peut être testé aujourd'hui ; cahier des charges d'un outil de réservation en libre-service des véhicules, conducteurs de sécurité et zones d'essai ; introduction de l'ingénierie assistée par IA dans l'équipe, avec des licences Claude, des analyses approfondies assistées par IA et un guide d'usage des agents."],
-       ["Management","Planification hebdomadaire, revues de sprint et rétrospectives, entretiens individuels, recrutement, budgets, planification trimestrielle et santé-sécurité ; un rapport d'équipe mensuel et des rapports hebdomadaires d'autonomie sans conducteur pour la direction et le conseil d'administration."]]},
-   {d:"Oct. 2023 – mars 2026",t:"Senior Solutions Engineer",c:"Oxa (anciennement Oxbotica), Oxford",
-    s:"Responsable technique de l'équipe Autonomous Asset Monitoring Solutions. Je définissais avec l'équipe Produit les besoins en données et l'architecture des fonctionnalités basées sur l'IA, et j'encadrais l'équipe qui livrait pour bp et DHL.",
-    b:[["Lancement produit","Rôle clé dans la conception et la livraison du véhicule autonome de surveillance d'actifs, première solution certifiée de l'histoire d'Oxa à atteindre la disponibilité générale."],
-       ["Innovation","Conception et déploiement de fonctionnalités expérimentales de vision par ordinateur, cartographie aérienne et amarrage visuel en intérieur, de l'idée à la validation sur véhicule."],
-       ["Parties prenantes","Organisation d'une bêta produit non intrusive en parallèle d'autres opérations critiques, en résolvant les conflits par un dialogue constructif."],
-       ["40 % d'économies par véhicule de surveillance d'actifs","Consolidation des unités de calcul et optimisation des capteurs, pour une fabrication simplifiée et un coût des composants réduit."],
-       ["Un mois de délai","Refonte complète du processus de construction des véhicules, établissant un nouveau record de rapidité de déploiement."]]},
-   {d:"Nov. 2021 – oct. 2023",t:"Ingénieur logiciel, preuves de concept",c:"Oxbotica / Oxa, Oxford",
-    s:"Prototypage rapide, infrastructure de simulation dans le cloud et livraison de preuves de concept pour des clients potentiels.",
-    b:[["Pipeline de données ML","Pipelines de simulation accélérés par le matériel, générant à grande échelle des données d'entraînement synthétiques couvrant les cas limites réels."],
-       ["Acquisition de clients","Livraison de bout en bout de la preuve de concept pour bp sur des fermes solaires, ouvrant de nouvelles discussions sur la feuille de route produit."],
-       ["Intégration de systèmes","Composants d'émulation pour des systèmes de stockage tiers, permettant une validation logicielle avant le déploiement physique."]]},
-   {d:"Mars – sept. 2021",t:"Ingénieur vision par ordinateur, stage de fin d'études",c:"Parrot, Paris",
-    s:"Conception et optimisation de bibliothèques C++ de vision par ordinateur pour la fonction « follow-me » de drones aux ressources limitées.",
-    b:[["Conception d'algorithmes","Bibliothèque rapide de suivi multi-objets en temps réel, respectant de fortes contraintes embarquées."],
-       ["Évaluation","Analyse comparative des meilleures solutions de suivi pour définir l'architecture algorithmique de l'équipe perception."]]}],
-  hSk:"Compétences",
-  sk:[["Domaines","Systèmes autonomes, vision par ordinateur, fusion de capteurs, architecture des systèmes, développement backend, cloud"],
-      ["Validation et sécurité","Marquage CE et UKCA, essais de sécurité fonctionnelle, stratégie d'essais, gestion des versions, mise en service et calibration de véhicules"],
-      ["ML et perception",tools.ml],
-      ["Robotique et cloud",tools.sys],
-      ["Langages",tools.lang],
-      ["Management","Organisation d'équipes, recrutement, intégration des nouveaux arrivants, planification trimestrielle, budgets"]],
-  hEdu:"Formation et distinctions",
-  edu:[["2025","Google Professional Machine Learning Engineer","Certification"],
-       ["2021","Master, Automatique, traitement du signal et des images","Université Paris-Saclay (CentraleSupélec)"],
-       ["2020","Master, Génie informatique","École Nationale Polytechnique"],
-       ["2019","Top 7 %, AlphaPilot AI Drone Challenge",""],
-       ["2018","2e mondial, concours de robotique Eurobot",""]],
-  hCon:"Contact",
-  con:"Je suis toujours heureux d'échanger sur les systèmes autonomes, la vision par ordinateur et la robotique.",
-  foot:"© 2026 Nabil Tchoulak · Oxford, Royaume-Uni"
-},
-ar:{
-  name:"نبيل تشولاق",
-  title:"نبيل تشولاق",
-  desc:"نبيل تشولاق: Staff Engineer في شركة Oxa، يقود التحقق من المركبات ذاتية القيادة وإصداراتها البرمجية ونشرها، وخلفيته في الرؤية الحاسوبية وتعلّم الآلة. مقيم في أكسفورد، المملكة المتحدة.",
-  photoAlt:"صورة شخصية لنبيل تشولاق",
-  card:["Staff Engineer في شركة Oxa","التحقق من المركبات ذاتية القيادة وإصداراتها البرمجية ونشرها"],
-  role:"Staff Engineer في شركة Oxa، أقود Launchpad، الفريق الذي يحوّل برمجيات القيادة الذاتية إلى منتجات جاهزة لمواقع العملاء. مقيم في أكسفورد، المملكة المتحدة.",
-  bio:["أرافق منتجات الروبوتات من أول إثبات للمفهوم حتى التشغيل الفعلي. خلفيتي في الرؤية الحاسوبية وتعلّم الآلة وهندسة الأنظمة، ويتركّز عملي اليوم على التكامل والتحقق من السلامة والإصدارات البرمجية وتجهيز المركبات للتشغيل.",
-       "في عام 2026، حصل منتجان أنجزت فرقي التحقق منهما على علامة CE: مركبة ذاتية القيادة لمراقبة الأصول في محطات الطاقة الشمسية، انتقلت بعدها إلى التشغيل عن بُعد في موقع أحد العملاء، وجرّار المحطات Oxa NexSys، الذي أعلنته Oxa في ديسمبر أول آلة في العالم تعمل بالذكاء الاصطناعي المادي وتعتمدها TÜV SÜD للسلامة الوظيفية. ثم جهّز فريقي هذه الجرّارات لعمليات الموانئ الفعلية في دبي."],
-  pipe:{h:"ما أقوم به", group:"Launchpad، فريقي في Oxa",
-        steps:[["النمذجة","إثباتات مفهوم في الرؤية الحاسوبية والإدراك وتعلّم الآلة"],
-               ["التكامل","دمج الميزات في نظام واحد مع متابعة جاهزيتها وفق مستويات الجاهزية التقنية"],
-               ["التحقق","اختبار النظام ووظائف السلامة فيه وفق متطلبات علامة CE، على مركبات ومسارات الاختبار لدينا"],
-               ["الإصدار","بناء الإصدارات وترقيتها حتى استخدام العملاء، مع اختبار ليلي على المركبات"],
-               ["التجهيز","ضبط كل مركبة جديدة على إعدادات معروفة ومعايرتها حتى تصبح بياناتها موثوقة"],
-               ["التشغيل","النشر والتشغيل عن بُعد في مواقع العملاء، مع إعادة المشكلات الميدانية إلى الفرق"]],
-        note:"وأتولّى أيضًا بناء الفرق والأدوات وطرق العمل وراء كل مرحلة."},
-  hFigs:"أبرز الإنجازات",
-  figs:[["2","منتجان حاصلان على علامة CE أنجزت فرقي التحقق منهما في 2026","ce"],
-        ["3 أيام","لتجهيز أولى الجرّارات المتجهة إلى دبي للتشغيل فور وصولها، وهو رقم قياسي","days"],
-        ["أقل من 4 أسابيع","من منصّات الاختبار إلى جرّارات محطات معايَرة تعمل دون سائق، متجهة إلى دبي","weeks"],
-        ["أقل من ثانية","لإيقاف مركبة مراقبة الأصول عن بُعد","stop"],
-        ["40%","خفض في تكلفة العتاد لكل مركبة لمراقبة الأصول، بدمج وحدات الحوسبة والمستشعرات","cost"],
-        ["46","اجتماعًا يوميًا لاختبار المركبات حتى منتصف ديسمبر","dots"],
-        ["12 من 14","تقريرًا ميدانيًا رفعتها خلال اختبار المركبات عولجت","reports"],
-        ["5","أشخاص جدد انضموا إلى فريقي في الربع الأخير من 2026","people"]],
-  hYear:"عام 2026 في لمحة",
-  months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-  quote:"«يقود الفرق، ويتصدّر الاستراتيجيات التقنية، ويقدّم حلولًا مبتكرة.»",
-  quoteBy:"نائب الرئيس الأول للحلول، Oxa (مترجم عن الإنجليزية)",
-  hProj:"أعمال مختارة", watch:"شاهد الفيديو", read:"اقرأ إعلان Oxa",
-  hHow:"طريقة عملي",
-  how:{
-   rel:{h:"كيف تصل البرمجيات الجديدة إلى الجرّارات في دبي",
-        steps:[["التطوير في المملكة المتحدة","مطوّرون كثيرون وتكرار سريع، مع اختبار ليلي على المركبات في المملكة المتحدة"],
-               ["الإصدار","يبنيه فريقي ويرقّيه على فرع قصير الأمد بعد إثباته في المملكة المتحدة"],
-               ["جرّار التجربة","جرّار في الموقع يجرّب الإصدار الجديد"],
-               ["الجرّار المرجعي","يبقى جرّار آخر على آخر إصدار مُجرَّب"]],
-        note:"إصدارات جديدة كل ثلاثة إلى أربعة أيام منذ نوفمبر، ثم مرتين أسبوعيًا منذ ديسمبر."},
-   blk:{h:"كيف أذلّل عوائق اختبار المركبات",
-        steps:[["العوائق والمشكلات الميدانية","يرفعها فريقي وفريق حلول العملاء"],
-               ["أحدّد الأولويات","كل أسبوع، وفق مواصفات ما قبل الاعتماد"],
-               ["قادة الفرق يتولّونها","يُسند كل منها إلى قائد الهندسة المعني، وتُوجَّه التذاكر مباشرة إلى المسؤولين عن المكوّنات"],
-               ["مراجعة أسبوعية","أراجع تقدّم كل قائد وخطته لحلّها"]],
-        note:"قائمة منذ نوفمبر 2026، ويجري توسيعها لتشمل مواقع العملاء."},
-   team:{h:"كيف يُنظَّم فريق Launchpad", top:["Launchpad","بقيادتي"],
-         teams:["تكامل المنتج","سير عمل الأنظمة","الفريق المشترك"],
-         roles:["قائد التجهيز للتشغيل","مسؤولو صيانة الإصدارات"],
-         note:"اتفقنا عليه مع قادة الفرق في يوليو 2026: ثلاثة فرق، وقائد مخصّص للتجهيز بدل فريق كامل، وملكية الإصدارات كدور صيانة."},
-   rhythm:{h:"أربعة أسابيع نموذجية",
-           rows:[["اجتماع اختبار المركبات","يوميًا",[5,5,5,5]],
-                 ["التشغيل التجريبي الليلي للجرّارات","3 مرات أسبوعيًا",[3,3,3,3]],
-                 ["برمجيات جديدة إلى دبي","مرتين أسبوعيًا",[2,2,2,2]],
-                 ["مراجعة عوائق الاختبار بين الفرق","أسبوعيًا",[1,1,1,1]],
-                 ["تخطيط الفريق","أسبوعيًا",[1,1,1,1]],
-                 ["تقرير القيادة الذاتية دون سائق","أسبوعيًا",[1,1,1,1]],
-                 ["تقرير الفريق","شهريًا",[1,0,0,0]]],
-           note:"كل مجموعة من النقاط تمثّل أسبوعًا واحدًا."}},
-  hExp:"الخبرة المهنية", careerLabel:"المسار المهني في لمحة",
-  jobs:[
-   {d:"مارس 2026 – الآن",t:"Staff Engineer، قائد فريق Launchpad",c:"Oxa، أكسفورد",
-    s:"أقود Launchpad، الفريق الذي ينقل Oxa Driver، برنامج القيادة الذاتية من Oxa، من ميزات منفصلة إلى نسخ من المنتج جاهزة للنشر في مواقع العملاء. رُقّيت إلى Staff Engineer في مارس 2026 لقيادة تكامل المنتج، وتولّيت قيادة Launchpad في أغسطس بعد أن أدرت الفريق فعليًا لعدة أسابيع.",
-    b:[["الاختبار والتحقق","أتولّى مسؤولية اختبار الأنظمة والتحقق منها، بما في ذلك مركبات ومسارات الاختبار، ويتحقق فريقي من النظام ووظائف السلامة فيه وفق متطلبات علامة CE. أحدّد أي الفرق تحصل على أي المركبات والمسارات والأيام، وأشجّع المهندسين على اختبار أعمالهم بأنفسهم."],
-       ["الاختبار المستمر","أطلقت اجتماعًا يوميًا لاختبار المركبات يتناول العوائق والتراجعات وخطة اليوم التالي (46 جلسة حتى منتصف ديسمبر)، ووضعت جرّارات المحطات على اختبار ليلي، وبدأت مسار تحقق واحدًا يجمع المحاكاة واختبار المركبات، بإعادة تشغيل حالات عوائق حقيقية للمقارنة بينهما."],
-       ["الإصدارات","يبني فريقي الإصدارات البرمجية ويحدّد كيفية ترقية كل منها حتى استخدام العملاء. قدت خطوط الإصدار للنسخ الرئيسية خلال العام، واقترحت إدراج اختبارات CE لفريق السلامة في ترقية الإصدارات، بعضها كاختبارات إعادة تشغيل، وحدّدت سير عمل الإصدارات لدبي."],
-       ["تذليل عوائق الاختبار","شاركت في إنشاء مراجعة أسبوعية بين الفرق لكل ما يعيق اختبار المركبات: أحدّد الأولويات وأُسند كل عائق إلى قائد الفريق المعني، ثم أراجع خطته، وتُوجَّه التذاكر مباشرة إلى المسؤولين عن المكوّنات. وقد أتاحت تقديم موعد تحديث البرنامج الثابت لنظام القيادة بالأسلاك (drive-by-wire)، ومراقبة حالات الانطلاق بسرعة منخفضة، ومواءمة هوامش مخطِّط الحركة مع هوامش طبقة السلامة. وعولج 12 من أصل 14 تقريرًا ميدانيًا رفعتها."],
-       ["التكامل","جرّبت معيارًا لجاهزية التكامل: حالات قائمة على مستويات الجاهزية التقنية، وطريقة اختبار مذكورة في كل تقرير تكامل، ومصدر واحد لسجل الحالات. ودمجت سير عمل الساحات ومنطق السلوك على الجرّارات لعميل في قطاع اللوجستيات، وتتبّعت عطلًا في فقدان بيانات أحد المستشعرات حتى سببه الجذري في خط اتصال تسلسلي."],
-       ["التجهيز للتشغيل","أقود أعمال التجهيز للتشغيل: ضبط كل مركبة ذاتية القيادة جديدة على إعدادات معروفة ومعايرتها حتى تصبح بياناتها موثوقة، وأخطّط مع هندسة المركبات وقائد التجهيز لدينا لتشغيل المركبات وأطقم القيادة الذاتية الجديدة."],
-       ["بناء الفريق","أعدت تنظيم Launchpad في ثلاثة فرق مع قائد مخصّص للتجهيز ودور لصيانة الإصدارات، وقدت التوظيف (انضم خمسة أشخاص في الربع الأخير، منهم قائد التجهيز وانتقال داخلي واحد)، وكتبت دليل استقبال من عشرة فصول، وأنشأت بنكًا للأفكار تُقيَّم حسب الأثر والجهد."],
-       ["الأدوات","أنشأت سجلًا لكل منصّات اختبار القيادة الذاتية يبيّن أي طقم على أي مركبة وهل يمكن اختباره اليوم، ووضعت مواصفات أداة حجز ذاتي للمركبات وسائقي السلامة ومناطق الاختبار، وأدخلت الهندسة بمساعدة الذكاء الاصطناعي إلى الفريق، مع تراخيص Claude وتحليلات معمّقة بمساعدة الذكاء الاصطناعي ودليل لاستخدام الوكلاء."],
-       ["القيادة","التخطيط الأسبوعي، ومراجعات السباقات والمراجعات الاستعادية، واللقاءات الفردية، والتوظيف، والميزانيات، والتخطيط الفصلي، والصحة والسلامة؛ مع تقرير شهري عن الفريق وتقارير أسبوعية عن القيادة الذاتية دون سائق للإدارة ومجلس الإدارة."]]},
-   {d:"أكتوبر 2023 – مارس 2026",t:"مهندس حلول أول",c:"Oxa (سابقًا Oxbotica)، أكسفورد",
-    s:"قائد تقني لفريق حلول المراقبة الذاتية للأصول. عملت مع فريق المنتج على تحديد متطلبات البيانات وبنية الأنظمة للميزات القائمة على الذكاء الاصطناعي، ووجّهت الفريق الذي نفّذ المشاريع لصالح bp وDHL.",
-    b:[["إطلاق المنتج","دور محوري في تصميم وتسليم مركبة مراقبة الأصول ذاتية القيادة، أول حلّ معتمد في تاريخ Oxa يصل إلى مرحلة الإتاحة العامة."],
-       ["الابتكار","صمّمت ونشرت ميزات تجريبية قائمة على الرؤية الحاسوبية، مثل رسم الخرائط الجوية والرسوّ البصري داخل المباني، من الفكرة الأولى حتى التحقق على المركبة."],
-       ["أصحاب المصلحة","نظّمت اختبارًا تجريبيًا للمنتج دون تعطيل عمليات حيوية أخرى، وحللت التعارضات عبر حوار بنّاء."],
-       ["توفير 40% لكل مركبة لمراقبة الأصول","دمجت وحدات الحوسبة وحسّنت المستشعرات، ما بسّط التصنيع وخفّض تكلفة المكوّنات."],
-       ["إنجاز خلال شهر","قدت إعادة هيكلة كاملة لعملية بناء المركبات، محققًا رقمًا قياسيًا جديدًا في سرعة النشر داخل الشركة."]]},
-   {d:"نوفمبر 2021 – أكتوبر 2023",t:"مهندس برمجيات، إثباتات المفهوم",c:"Oxbotica / Oxa، أكسفورد",
-    s:"النمذجة السريعة، وبنية المحاكاة السحابية، وتسليم إثباتات المفهوم للعملاء المحتملين.",
-    b:[["خط بيانات تعلّم الآلة","بنيت خطوط محاكاة مسرّعة بالعتاد لتوليد بيانات تدريب اصطناعية على نطاق واسع، تغطي الحالات الحدّية في العالم الحقيقي."],
-       ["استقطاب العملاء","سلّمت إثبات المفهوم الكامل لشركة bp في مزارع الطاقة الشمسية، ما فتح نقاشات جديدة حول خارطة طريق المنتج."],
-       ["تكامل الأنظمة","طوّرت مكوّنات محاكاة لأنظمة تخزين من أطراف خارجية، ما أتاح التحقق البرمجي قبل التركيب الفعلي."]]},
-   {d:"مارس – سبتمبر 2021",t:"مهندس رؤية حاسوبية، تدريب نهاية الدراسة",c:"Parrot، باريس",
-    s:"صمّمت وحسّنت مكتبات رؤية حاسوبية بلغة C++ لميزة «اتبعني» في طائرات مسيّرة محدودة الموارد.",
-    b:[["تصميم الخوارزميات","طوّرت مكتبة سريعة لتتبّع أجسام متعددة في الزمن الحقيقي ضمن قيود الأنظمة المدمجة الصارمة."],
-       ["المقارنة المعيارية","قيّمت أحدث حلول التتبّع لتحديد البنية الخوارزمية الأساسية لفريق الإدراك البصري."]]}],
-  hSk:"المهارات",
-  sk:[["المجالات","الأنظمة الذاتية، الرؤية الحاسوبية، دمج بيانات المستشعرات، بنية الأنظمة، تطوير الواجهات الخلفية، الحوسبة السحابية"],
-      ["التحقق والسلامة","علامتا CE وUKCA، اختبارات السلامة الوظيفية، استراتيجية الاختبار، إدارة الإصدارات، تجهيز المركبات ومعايرتها"],
-      ["تعلّم الآلة والإدراك",tools.ml],
-      ["الروبوتات والسحابة",tools.sys],
-      ["لغات البرمجة",tools.lang],
-      ["القيادة","تنظيم الفرق، التوظيف، استقبال الأعضاء الجدد، التخطيط الفصلي، الميزانيات"]],
-  hEdu:"التعليم والجوائز",
-  edu:[["2025","شهادة Google Professional Machine Learning Engineer",""],
-       ["2021","ماجستير في التحكم ومعالجة الإشارات والصور","جامعة باريس-ساكلاي (CentraleSupélec)"],
-       ["2020","ماجستير في هندسة الحاسوب","المدرسة الوطنية المتعددة التقنيات"],
-       ["2019","ضمن أفضل 7%، تحدّي AlphaPilot للطائرات المسيّرة بالذكاء الاصطناعي",""],
-       ["2018","المركز الثاني عالميًا، مسابقة Eurobot للروبوتات",""]],
-  hCon:"تواصل معي",
-  con:"يسعدني دائمًا الحديث عن الأنظمة الذاتية والرؤية الحاسوبية والروبوتات.",
-  foot:"© 2026 نبيل تشولاق · أكسفورد، المملكة المتحدة"
-}}
+const copy = {
+  en: {
+    field: 'Autonomous systems & robotics',
+    desc: 'I’m a Staff Engineer at Oxa in Oxford. I build autonomous vehicles, from computer vision prototypes to machines that work on solar farms and in ports.',
+    intro: 'I lead Launchpad, the team that brings Oxa’s self-driving software and vehicle hardware together. My work spans system design, safety validation and deployment.',
+    place: 'Oxford, UK', language: 'Language', nav: ['Work', 'Engineering', 'Experience', 'Contact'],
+    metrics: [['40%', 'lower hardware cost per solar inspection vehicle'], ['2', 'CE-marked products my teams validated in 2026'], ['< 4 weeks', 'from test rigs to driverless tractors'], ['2', 'tractors handed over for Dubai']],
+    stories: [
+      ['Autonomous terminal tractors', 'Ports · Oxa NexSys', 'In just over three weeks, my team took a new generation of autonomy hardware from the test bench to two calibrated tractors that could drive without anyone on board. We handed both over for the Dubai port programme.', 'I led UK trials of the port workflow and organised our part of the safety tests witnessed by TÜV SÜD. We used an airfield to rehearse driverless runs with a mapping workflow that didn’t rely on GPS.', 'To keep a working vehicle available, I designed a staged rollout. We tested each release in the UK, then tried it on one tractor while the other stayed on the last proven version.'],
+      ['Solar farm inspection', 'Energy · Asset monitoring', 'I built the first proof of concept for bp, then helped design the vehicle and led validation and deployment. By consolidating computers and simplifying the sensor configuration, we cut the hardware cost per vehicle by 40%.', 'For the next deployment, we had to decide whether to keep adding fixes to an older software release. We rebuilt from a clean baseline and repeated the safety tests so we knew exactly which configuration we were handing over.', 'The vehicle earned UKCA and CE marks in March 2026. In August, I helped deliver the software that let operators run it remotely at a customer’s solar farm.'],
+      ['Computer vision in the field', 'Perception · Simulation', 'At Parrot, I built a real-time C++ tracker for drones. It had to follow several objects at once with the limited processing power available on board.', 'At Oxa, I built hardware-accelerated simulation pipelines to generate synthetic training data for situations that were difficult to capture in the field.', 'I also prototyped aerial mapping and indoor visual docking, taking both ideas through to tests on physical vehicles.']
+    ],
+    journey: ['Prototype', 'System design', 'CE & UKCA', 'Remote operation'],
+    more: 'Engineering decisions', pending: 'Media placeholder',
+    slots: ['Video · Driverless tractor trial', 'Photo · Vehicle inspecting solar panels', 'Video · Object tracking or simulation', 'Photo · On-site vehicle integration', 'Photo · Eurobot competition'],
+    system: 'Inside an autonomous vehicle', explanation: 'Explore the parts of a typical autonomous system I’ve worked on. This illustration is independent of any specific vehicle design.',
+    layers: [
+      ['Perception', 'How does a machine follow a moving object? I compared tracking algorithms and implemented multi-object tracking in C++ for an embedded drone camera.'],
+      ['Integration', 'Can the software trust the sensors? I traced missing motion measurements to data corruption on a serial connection, upstream of the software driver.'],
+      ['Deployment', 'How do we know a new vehicle is ready? My team establishes the hardware and software configuration, calibrates the sensors and checks the vehicle against real customer workflows.']
+    ],
+    leadership: 'Leading Launchpad', lead: 'I worked with the engineering leads to reorganise Launchpad into three teams and give one lead responsibility for commissioning. Five people joined us in the last quarter of 2026. I lead hiring and quarterly planning, manage budgets and work with engineers across Oxa to decide which problems need attention first.',
+    roles: ['Promoted in March 2026 to lead product integration. I took over Launchpad in August.', 'Led technical delivery of the solar inspection vehicle and mentored engineers working on customer products.', 'Built simulation tools and demonstrated autonomous systems to prospective customers.', 'Developed real-time tracking for the follow-me feature on drones.'],
+    tools: 'Technical toolkit', monthsShort: ['Mar', 'Aug']
+  },
+  fr: {
+    field: 'Systèmes autonomes et robotique',
+    desc: 'Je suis Staff Engineer chez Oxa à Oxford. Je développe des véhicules autonomes, des premiers prototypes de vision par ordinateur aux machines destinées aux centrales solaires et aux ports.',
+    intro: 'Je dirige Launchpad, l’équipe qui intègre le logiciel de conduite autonome d’Oxa aux véhicules. Je travaille sur la conception des systèmes, la validation de la sécurité et le déploiement.',
+    place: 'Oxford, Royaume-Uni', language: 'Langue', nav: ['Projets', 'Ingénierie', 'Parcours', 'Contact'],
+    metrics: [['40 %', 'de réduction du coût matériel par véhicule d’inspection solaire'], ['2', 'produits marqués CE validés par mes équipes en 2026'], ['< 4 sem.', 'du banc d’essai aux tracteurs sans conducteur'], ['2', 'tracteurs livrés pour le projet de Dubaï']],
+    stories: [
+      ['Tracteurs de terminal autonomes', 'Ports · Oxa NexSys', 'En un peu plus de trois semaines, mon équipe est passée des essais sur banc d’une nouvelle génération de matériel à deux tracteurs calibrés capables de rouler sans conducteur. Nous les avons remis à l’équipe du projet portuaire de Dubaï.', 'J’ai dirigé les essais britanniques du scénario portuaire et coordonné notre participation aux tests en présence de TÜV SÜD. Sur un aérodrome, nous avons testé la conduite sans conducteur avec une méthode de cartographie indépendante du GPS.', 'Pour garder un véhicule disponible, j’ai organisé un déploiement progressif. Après validation au Royaume-Uni, nous testions chaque version sur un tracteur, tandis que l’autre conservait la dernière version éprouvée.'],
+      ['Inspection de centrales solaires', 'Énergie · Inspection autonome', 'J’ai réalisé le premier prototype pour bp, puis contribué à la conception du véhicule et dirigé sa validation et son déploiement. En regroupant les calculateurs et en simplifiant la configuration des capteurs, nous avons réduit le coût matériel de 40 % par véhicule.', 'Pour le déploiement suivant, nous avons choisi de repartir d’une base logicielle propre et de refaire les essais de sécurité. Nous pouvions ainsi identifier précisément la configuration livrée.', 'Le véhicule a obtenu les marquages UKCA et CE en mars 2026. En août, j’ai contribué à la livraison du logiciel permettant son exploitation à distance sur le site d’un client.'],
+      ['Vision par ordinateur sur le terrain', 'Perception · Simulation', 'Chez Parrot, j’ai développé en C++ un système de suivi de plusieurs objets en temps réel, adapté aux ressources de calcul limitées d’un drone.', 'Chez Oxa, j’ai développé des outils de simulation avec accélération matérielle pour générer des données synthétiques d’entraînement couvrant des situations rares.', 'J’ai aussi développé et testé sur véhicule des prototypes de cartographie aérienne et d’accostage en intérieur par vision.']
+    ],
+    journey: ['Prototype', 'Conception', 'CE et UKCA', 'Pilotage à distance'],
+    more: 'Choix techniques', pending: 'Média à ajouter',
+    slots: ['Vidéo · Essais sans conducteur', 'Photo · Inspection des panneaux solaires', 'Vidéo · Suivi d’objets ou simulation', 'Photo · Intégration sur véhicule', 'Photo · Concours Eurobot'],
+    system: 'À bord d’un véhicule autonome', explanation: 'Explorez trois aspects de mon travail sur les systèmes autonomes. Le schéma est générique et ne représente aucun modèle en particulier.',
+    layers: [
+      ['Perception', 'Comment suivre un objet en mouvement ? J’ai comparé des algorithmes et développé en C++ un système de suivi multi-objets pour une caméra embarquée sur drone.'],
+      ['Intégration', 'Peut-on se fier aux capteurs ? J’ai identifié la cause de mesures inertielles manquantes en remontant jusqu’à une corruption des données sur une liaison série, en amont du pilote logiciel.'],
+      ['Déploiement', 'Comment vérifier qu’un véhicule est prêt ? Mon équipe établit la configuration matérielle et logicielle, calibre les capteurs et teste les scénarios réels du client.']
+    ],
+    leadership: 'Direction de Launchpad', lead: 'Avec les responsables techniques, j’ai réorganisé Launchpad en trois équipes et confié la mise en service à un responsable dédié. Cinq personnes nous ont rejoints fin 2026. Je pilote le recrutement, les budgets et la planification trimestrielle, et définis les priorités avec les ingénieurs d’Oxa.',
+    roles: ['Promu en mars 2026 pour diriger l’intégration produit, j’ai pris la direction de Launchpad en août.', 'Direction technique du véhicule d’inspection solaire et accompagnement des ingénieurs chargés des produits clients.', 'Développement d’outils de simulation et démonstrations de systèmes autonomes pour des clients potentiels.', 'Suivi en temps réel pour la fonction de suivi automatique des drones.'],
+    tools: 'Outils techniques', monthsShort: ['Mars', 'Août']
+  },
+  ar: {
+    field: 'الأنظمة الذاتية والروبوتات',
+    desc: 'أعمل مهندسًا بدرجة Staff Engineer في شركة Oxa بأكسفورد. أطوّر مركبات ذاتية القيادة، بدءًا من نماذج الرؤية الحاسوبية الأولى ووصولًا إلى مركبات تعمل في محطات الطاقة الشمسية والموانئ.',
+    intro: 'أقود فريق Launchpad الذي يدمج برمجيات القيادة الذاتية من Oxa مع عتاد المركبات. يشمل عملي تصميم الأنظمة والتحقق من السلامة ونشر المركبات في مواقع العملاء.',
+    place: 'أكسفورد، المملكة المتحدة', language: 'اللغة', nav: ['المشاريع', 'الهندسة', 'الخبرة', 'التواصل'],
+    metrics: [['40٪', 'انخفاض تكلفة العتاد لكل مركبة فحص شمسي'], ['2', 'منتجان تحققت فرقي من مطابقتهما وحصلا على علامة CE في 2026'], ['أقل من 4 أسابيع', 'من منصات الاختبار إلى جرارات بلا سائق'], ['2', 'جراران سلّمناهما لمشروع دبي']],
+    stories: [
+      ['جرارات موانئ ذاتية القيادة', 'الموانئ · Oxa NexSys', 'خلال ما يزيد قليلًا على ثلاثة أسابيع، انتقل فريقي من اختبار جيل جديد من العتاد على المنصات إلى معايرة جرارين قادرين على العمل دون سائق. سلّمنا الجرارين لمشروع الميناء في دبي.', 'قدت اختبارات سيناريوهات الميناء في بريطانيا ونسّقت مشاركة فريقي في اختبارات السلامة بحضور TÜV SÜD. أجرينا تجارب قيادة دون سائق في مطار باستخدام طريقة لرسم الخرائط لا تعتمد على نظام GPS.', 'صممت آلية تدريجية لتحديث البرمجيات حتى تبقى مركبة متاحة للعمل. بعد الاختبار في بريطانيا كنّا نجرّب كل إصدار على جرار واحد ونُبقي الآخر على آخر إصدار أثبت موثوقيته.'],
+      ['فحص محطات الطاقة الشمسية', 'الطاقة · مراقبة الأصول', 'طوّرت النموذج الأولي لشركة bp، ثم شاركت في تصميم المركبة وقدت أعمال التحقق والنشر. خفّضنا تكلفة العتاد لكل مركبة بنسبة 40٪ عبر دمج وحدات الحوسبة وتبسيط منظومة المستشعرات.', 'قبل النشر التالي، قررنا إعادة بناء البرمجيات انطلاقًا من نسخة أساسية نظيفة وإعادة اختبارات السلامة لنتمكن من تحديد الإعدادات التي سلّمناها بدقة.', 'حصلت المركبة على علامتَي UKCA وCE في مارس 2026. وفي أغسطس ساهمت في تسليم البرمجيات التي أتاحت تشغيل المركبة عن بُعد في محطة شمسية لأحد العملاء.'],
+      ['الرؤية الحاسوبية في الميدان', 'الإدراك · المحاكاة', 'في Parrot طوّرت بلغة C++ نظامًا يتتبّع عدة أجسام في الوقت الفعلي ضمن إمكانات الحوسبة المحدودة لطائرة مسيّرة.', 'في Oxa بنيت أدوات محاكاة تعتمد على التسريع بالعتاد لتوليد بيانات تدريب اصطناعية لحالات يصعب تصويرها في الميدان.', 'وطوّرت نماذج أولية لرسم الخرائط الجوية والالتحام البصري داخل المباني واختبرتها على مركبات فعلية.']
+    ],
+    journey: ['النموذج الأولي', 'التصميم', 'CE وUKCA', 'التشغيل عن بُعد'],
+    more: 'القرارات الهندسية', pending: 'مكان مخصّص للوسائط',
+    slots: ['فيديو · تجربة جرار دون سائق', 'صورة · فحص الألواح الشمسية', 'فيديو · تتبّع الأجسام أو المحاكاة', 'صورة · دمج الأنظمة على المركبة', 'صورة · مسابقة Eurobot'],
+    system: 'داخل مركبة ذاتية القيادة', explanation: 'استكشف ثلاثة مجالات عملت عليها في الأنظمة الذاتية. الرسم توضيحي ولا يمثّل تصميم مركبة بعينها.',
+    layers: [
+      ['الإدراك', 'كيف تتتبّع الآلة جسمًا متحركًا؟ قارنت خوارزميات التتبّع وطوّرت نظامًا لتتبّع عدة أجسام بكاميرا على متن طائرة مسيّرة.'],
+      ['التكامل', 'هل يمكن الاعتماد على قراءات المستشعرات؟ تتبّعت سبب فقدان بعض قياسات الحركة حتى اكتشفت تلفًا في البيانات على وصلة تسلسلية قبل وصولها إلى برنامج التشغيل.'],
+      ['النشر', 'كيف نعرف أن المركبة جاهزة؟ يحدّد فريقي إعدادات العتاد والبرمجيات ويعاير المستشعرات ويختبر سيناريوهات العمل الفعلية لدى العميل.']
+    ],
+    leadership: 'قيادة فريق Launchpad', lead: 'أعدت مع قادة الفرق تنظيم Launchpad في ثلاث فرق وأسندنا تجهيز المركبات إلى مسؤول متخصص. انضم إلينا خمسة أشخاص في الربع الأخير من عام 2026. أقود التوظيف والتخطيط الفصلي وأدير الميزانيات وأحدّد الأولويات مع مهندسي Oxa.',
+    roles: ['ترقيت في مارس 2026 لقيادة تكامل المنتج وتولّيت قيادة Launchpad في أغسطس.', 'قدت العمل التقني على مركبة فحص المحطات الشمسية ووجّهت المهندسين العاملين على منتجات العملاء.', 'طوّرت أدوات محاكاة وقدّمت عروضًا لأنظمة ذاتية لعملاء محتملين.', 'طوّرت نظام تتبّع فوري لميزة المتابعة التلقائية في الطائرات المسيّرة.'],
+    tools: 'الأدوات التقنية', monthsShort: ['مارس', 'أغسطس']
+  }
 };
+for (const [l, t] of Object.entries(site.T)) {
+  Object.assign(t, copy[l]);
+  t.card[1] = t.field;
+  t.title = t.name + ' — ' + t.field;
+}
+module.exports = site;

@@ -1,43 +1,37 @@
-# Nabil Tchoulak — personal website
+# Nabil Tchoulak — portfolio
 
-Minimal personal site in English, French and Arabic, served by GitHub Pages.
+GitHub Pages serves the English, French and Arabic pages at /, /fr/ and /ar/.
+Edit src/content.js, src/art.js or style.css and run `node build.js`. Commit the
+generated HTML with the source. No dependencies are required for the page build.
 
-- `/` English, `/fr/` French, `/ar/` Arabic (right to left)
-- All text lives in `src/content.js`; styling in `style.css`
-- After editing the content, rebuild the pages and commit them:
+## Media
 
-```
-node build.js
-```
+Set each value in `site.slots` in src/content.js. Blank values show a labelled
+placeholder in all three languages. Update the corresponding descriptions in
+each language's slots list to describe the actual media before publication.
 
-## Photo and link previews
+| Key | Suggested asset |
+| --- | --- |
+| tractor | Short clip of a driverless tractor trial |
+| solar | Vehicle inspecting solar panels, replacing the illustration |
+| perception | Object tracking or simulation clip |
+| field | Nabil working on vehicle integration |
+| competition | Eurobot team or competition photo |
 
-`photo` at the top of `src/content.js` is the round portrait beside the name (`img/face.jpg`, a square JPEG). Its description is `photoAlt` in each language.
+Use a repository path like `img/solar.jpg` or `vid/tractor.mp4`, or a YouTube,
+Vimeo or LinkedIn embed URL. For local clips, `scripts/add-video.sh input.mov tractor`
+prepares the video and poster. Only use approved media and remove location metadata.
 
-When someone shares a page, sites such as LinkedIn, WhatsApp and Slack show a preview card: `img/card-en.jpg`, `img/card-fr.jpg` and `img/card-ar.jpg`, made from the photo, the name and the two `card` lines in each language. After changing any of those, remake the cards (this needs Playwright with Chromium, and the internet for the fonts):
+## Local review
 
-```
-node scripts/cards.js
-```
+Run `python3 -m http.server 8000` from this folder and visit http://localhost:8000.
+Check the language switcher, narrow screens, project disclosures and diagram markers.
+For a portable draft use `node build.js --preview ../preview.html --draft`.
+Images are embedded. Local videos still require the vid directory beside the preview.
+External video links open in a new tab in preview mode.
 
-## Selected work: videos, images and links
+## Social cards
 
-Each entry in `projects` in `src/content.js` can have:
-
-- `video`: one video, or a list of them, each either
-  - a video file in the `vid/` folder, such as `vid/nexsys-dubai.mp4`, which plays right in the page (and in the preview). Prepare it with `scripts/add-video.sh path/to/clip.mov nexsys-dubai`: this makes a web-sized MP4 and a poster picture, and removes location and other metadata. Keep each file well under 100 MB (GitHub's limit); a minute of video is usually 5–15 MB.
-  - a YouTube or Vimeo link, or a LinkedIn embed link (on the LinkedIn post, choose "Embed this post" and copy the `https://www.linkedin.com/embed/feed/update/urn:li:...` address). On the website it shows a poster that turns into the player when clicked; the preview can only link to it.
-- `vcap`: optional captions for the videos, a list in each language.
-- `link`: the official announcement, shown as a "Read the announcement" link.
-- `image`: a file in the `img/` folder, such as `img/nexsys.jpg`. Use only images you have the right to publish, and remove location data from phone photos.
-- a title (`t`), text (`x`), dated `steps` and, with an image, a short description of it (`alt`) and a caption (`cap`) in each language.
-
-The same kind of video can go under "What I do" through `video` at the top of `src/content.js`.
-
-## Preview
-
-`node build.js --preview /path/to/preview.html --draft` also writes one file holding all three languages (switched with `#en`, `#fr`, `#ar`), for checking changes before they go live.
-
-## Custom domain
-
-When the domain is ready, set `SITE` in `build.js`, add a `CNAME` file with the domain, rebuild, remake the preview cards and push.
+After changing the portrait, name, field or role, run `node scripts/cards.js`
+with the Node package sharp installed. Check the generated 1200 × 630 JPEGs
+in img/ for text fit and Arabic rendering before committing.
